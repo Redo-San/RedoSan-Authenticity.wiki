@@ -3,8 +3,10 @@
 - [[Home]]
 - [[Installation]]
 - [[Usage Guide]]
-- [[FAQ]]
+- [[Architecture]]
+- [[Security]]
 - [[API Reference]]
+- [[FAQ]]
 
 **Resources**
 
