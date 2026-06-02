@@ -10,7 +10,7 @@ RedoSan Authenticity is an all-in-one authenticity verification suite designed f
 
 The project evolved from a Python proof-of-concept into a production-grade JavaScript application with a dual-interface design: a **Simplified Mode** for one-click pipeline execution and a **Professional Mode** with per-algorithm control. Both interfaces share the same underlying 17 fingerprint algorithms, 9 core watermark algorithms, 14+ advanced watermark algorithms, pixel injection, C2PA read/write, OpenTimestamps integration, and full EXIF/XMP/IPTC metadata analysis.
 
-All 65+ tests pass on Node.js 20 and 22, all 30+ CodeQL alerts are resolved (0 open), and the repository has zero Dependabot and zero Secret Scanning alerts.
+All 70 tests pass on Node.js 20 and 22, all 30+ CodeQL alerts are resolved (0 open), and the repository has zero Dependabot and zero Secret Scanning alerts.
 
 ---
 
@@ -103,7 +103,7 @@ RedoSan-Authenticity/
 │   └── lang/               # Translation files
 │       ├── en.json
 │       └── ar.json
-├── test/                   # Test suite (node:test)
+├── cli/tests/               # Test suite (node:test)
 │   ├── utils.test.js       # CLI utility tests (validation, stripC2PA)
 │   ├── fingerprint.test.js
 │   ├── metadata.test.js

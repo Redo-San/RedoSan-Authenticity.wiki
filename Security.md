@@ -106,7 +106,7 @@ All layers can be bypassed with the `--allow-dangerous` flag.
 
 ## 3. Domain Origin Self-Check
 
-All 19 browser JavaScript files include an IIFE at the top that performs a domain origin check:
+All 20 browser JavaScript files include an IIFE at the top that performs a domain origin check:
 
 ```javascript
 (function(){
@@ -324,6 +324,6 @@ The file is already validated at upload time. Removing the redundant event elimi
 | **CodeQL alerts** | 0 open (30 resolved: 13 fixed, 17 dismissed with suppression comments) |
 | **Dependabot alerts** | 0 open |
 | **Secret Scanning** | 0 open |
-| **Unit tests** | 65+ passing (Node 20 + 22) |
+| **Unit tests** | 70 passing (Node 20 + 22) |
 | **Coverage** | ~55% (CLI: 88%, commands: 70%) |
 | **Linting suppression** | `// codeql[js/rule-id]` format for intentional code patterns |

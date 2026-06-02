@@ -14,7 +14,7 @@ Journalists verifying photo authenticity, artists proving ownership, photographe
 Yes, it is open-source under the MIT license. You can use it, modify it, and distribute it freely.
 
 ### Is it production-ready?
-The project is in **beta** on the `beta-release` branch. All 65+ tests pass, 30+ CodeQL alerts are resolved, and the core algorithms are functionally complete. However, some edge cases (particularly around JPEG compression survival of DCT-based watermarks) are still being improved.
+The project is stable. All 70 tests pass, 30+ CodeQL alerts are resolved, and the core algorithms are functionally complete. However, some edge cases (particularly around JPEG compression survival of DCT-based watermarks) are still being improved.
 
 ### Does it work offline?
 The browser version requires an internet connection for the initial page load (to load CDN libraries: jsPDF, docx, QRious, JSZip). After that, all processing is local. The CLI version works fully offline once dependencies are installed.
@@ -55,7 +55,7 @@ Spatial algorithms (LSB, Random LSB) share the same bit positions, so they will 
 C2PA (Coalition for Content Provenance and Authenticity) is an industry standard for embedding provenance metadata in media files. The manifest contains claims about who created the content, when, and with what tools. **C2PA must be the last step** because canvas operations (`toBlob()`, `toDataURL()`, `loadImage()`) strip C2PA chunks from image data. If you watermark after C2PA signing, the C2PA manifest is lost.
 
 ### How does the domain origin self-check work?
-All 19 browser JavaScript files start with an IIFE that checks `window.location` against a regex allowing only `redo-san.github.io`, `localhost`, and `127.0.0.1`. On untrusted domains, the code silently refuses to execute. This prevents cloned repositories from being deployed on malicious domains while appearing functional.
+All 20 browser JavaScript files start with an IIFE that checks `window.location` against a regex allowing only `redo-san.github.io`, `localhost`, and `127.0.0.1`. On untrusted domains, the code silently refuses to execute. This prevents cloned repositories from being deployed on malicious domains while appearing functional.
 
 ---
 

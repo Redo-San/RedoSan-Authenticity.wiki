@@ -100,20 +100,20 @@ npm run coverage
 npm run coverage:report
 ```
 
-Test output uses TAP format. All 65+ tests run on both Node.js 20 and 22 in CI.
+Test output uses TAP format. All 70 tests run on both Node.js 20 and 22 in CI.
 
 ---
 
 ## CI/CD Pipeline
 
-The repository includes four GitHub Actions workflows:
+The repository includes 36+ GitHub Actions workflows:
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| **CI** | Push/PR to `beta-release` | Run tests on Node 20+22, upload coverage to Codecov, npm audit |
-| **Deploy Pages** | Push to `beta-release` | Deploy to GitHub Pages from `beta-release` branch |
+| **CI** | Push/PR to `main` | Run tests on Node 20+22, upload coverage to Codecov, npm audit |
+| **Deploy Pages** | Push to `main` | Deploy to GitHub Pages from `main` branch |
 | **Stale** | Weekly schedule | Close issues/PRs inactive for 60 days |
-| **Labeler** | PR to `beta-release` | Auto-label PRs by changed file paths |
+| **Labeler** | PR to `main` | Auto-label PRs by changed file paths |
 
 Dependabot is configured for weekly npm and GitHub Actions dependency updates with a limit of 3-5 open PRs.
 
