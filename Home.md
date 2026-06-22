@@ -1,16 +1,16 @@
 # RedoSan Authenticity
 
-**A comprehensive, 100% client-side digital authenticity tool** — watermark, fingerprint, timestamp, inject pixel data, and sign images with C2PA Content Credentials, all without uploading a single byte to any server.
+**A comprehensive, 100% client-side digital authenticity suite** — watermark images, audio, and documents; fingerprint files with 21 hash algorithms; inject pixel data with 23 advanced algorithms; sign media with C2PA Content Credentials; create OpenTimestamps proofs; generate Decentralized Identity (DID) keypairs; produce Digital Passport certificates; analyze forensic tamper signals; convert between file formats; and generate unique identifiers — all without uploading a single byte to any server.
 
 ---
 
 ## Overview
 
-RedoSan Authenticity is an all-in-one authenticity verification suite designed for journalists, artists, photographers, and forensic analysts who need to prove the provenance and integrity of digital imagery. Unlike SaaS solutions that require uploading your media to third-party servers, every algorithm runs locally in your browser or via the Node.js CLI. The entire processing pipeline — from fingerprint extraction to C2PA signing — happens on your machine with zero network calls (except OpenTimestamps, which contacts timestamp servers).
+RedoSan Authenticity is an all-in-one authenticity verification suite designed for journalists, artists, photographers, musicians, forensic analysts, content creators, and developers who need to prove the provenance and integrity of digital media. Unlike SaaS solutions that require uploading your files to third-party servers, every algorithm runs locally in your browser or via the Node.js CLI. The entire processing pipeline — from fingerprint extraction to C2PA signing — happens on your machine with zero network calls (except OpenTimestamps, which contacts timestamp servers).
 
-The project evolved from a Python proof-of-concept into a production-grade JavaScript application with a dual-interface design: a **Simplified Mode** for one-click pipeline execution and a **Professional Mode** with per-algorithm control. Both interfaces share the same underlying 17 fingerprint algorithms, 9 core watermark algorithms, 14+ advanced watermark algorithms, pixel injection, C2PA read/write, OpenTimestamps integration, and full EXIF/XMP/IPTC metadata analysis.
+The project evolved from a Python proof-of-concept into a production-grade JavaScript application with a dual-interface design: a **Simplified Mode** (10-step wizard) for one-click pipeline execution and a **Professional Mode** with per-algorithm control. The browser also features an **MPA (Multi-Page Application)** architecture where each tool has its own standalone page at `Style/pages/{name}/index.html`, allowing direct linking and deep navigation.
 
-All 70 tests pass on Node.js 20 and 22, all 30+ CodeQL alerts are resolved (0 open), and the repository has zero Dependabot and zero Secret Scanning alerts.
+The suite includes **15+ tools**, **277+ passing tests** across **35 test files**, **58+ CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
 
 ---
 
@@ -18,32 +18,38 @@ All 70 tests pass on Node.js 20 and 22, all 30+ CodeQL alerts are resolved (0 op
 
 | Feature | Browser | CLI | Description |
 |---------|---------|-----|-------------|
-| **Fingerprinting** | ✅ | ✅ | 17 hash algorithms + 4 perceptual hashes (pHash, aHash, dHash, wHash) |
-| **Watermarking** | ✅ | ✅ | 9 core algorithms (LSB, DCT, DWT, random LSB, etc.) + 14+ advanced |
-| **Pixel Injection** | ✅ | ✅ | Enhanced LSB, DCT-based, DWT-based embed/extract/analyze |
-| **C2PA Signing** | ✅ | ✅ | JPEG APP11 and PNG c2pa chunk signing with test key |
-| **C2PA Reading** | ✅ | ✅ | Extract and verify Content Credentials manifests |
-| **Metadata** | ❌ | ✅ | EXIF, XMP, IPTC, PNG chunk analysis |
-| **Timestamps** | ❌ | ✅ | OpenTimestamps create/verify/upgrade |
-| **Digital Passport** | ✅ | ❌ | PDF certificate with QR code, watermark metrics, user info |
-| **AI Pipeline** | ✅ | ❌ | Upload → AI question → fingerprint → timestamp → watermark → PI → C2PA |
+| **Fingerprinting** | ✅ | ✅ | 21 hash algorithms (17 cryptographic + 4 perceptual: pHash, aHash, dHash, wHash) |
+| **Image Watermarking** | ✅ | ✅ | 9 core algorithms (LSB, DCT, Zero-bit, Fragile, Neural SS, Multi-bit, Patchwork, Adaptive, Statistical) |
+| **Audio Watermarking** | ✅ | ✅ | 8 algorithms for WAV files (LSB, Phase Coding, Echo Hiding, DSSS, QIM, DWT, Patchwork, DCT) |
+| **Document Watermarking** | ✅ | ✅ | 5 text techniques for DOCX/PDF/TXT (Whitespace, ZWC, Synonym, Line-Shift, Word-Shift) |
+| **Pixel Injection** | ✅ | ✅ | 23 algorithms in 4 categories (Spatial 4, Frequency 4, Deep Learning 2, Professional 13) |
+| **C2PA Provenance** | ✅ | ✅ | Read/write/verify C2PA manifests, ECDSA signing, JPEG APP11 + PNG c2pa chunk |
+| **OpenTimestamps** | ✅ | ✅ | Create/verify/upgrade .ots proofs anchored to Bitcoin blockchain |
+| **Metadata Analysis** | ✅ | ✅ | EXIF, XMP, IPTC, PNG chunk parsing, GPS coordinates |
+| **Forensic Analysis** | ✅ | ✅ | Error Level Analysis (ELA), noise heatmaps, JPEG structure analysis, difference detection |
+| **Decentralized ID (DID)** | ✅ | ✅ | DID:key generation (Ed25519, P-256, RSA), Base58 encoding, signing & verification |
+| **Digital Passport** | ✅ | ✅ | PDF/DOCX/EPUB certificate with QR code, fingerprint/watermark/C2PA evidence, user info |
+| **File Converter** | ✅ | ✅ | FFmpeg.wasm-based conversion between image/audio/video formats |
+| **ID Forge** | ✅ | ✅ | UUID v4/v7, ULID, NanoID, SWHID generators with bulk mode |
+| **AI Pipeline** | ✅ | ❌ | 10-step wizard: Upload → AI Question → User Info → Fingerprint → Timestamp → Watermark → Pixel Injection → C2PA → Certificate → Done |
+| **Assistant Chatbot** | ✅ | ❌ | Raido bilingual (AR/EN) chatbot with 80+ intent patterns |
 
 ---
 
 ## AI Pipeline (Simplified Mode)
 
-The simplified mode provides a guided 8-step wizard that automates the entire authenticity workflow:
+The simplified mode provides a guided **10-step wizard** that automates the entire authenticity workflow:
 
-1. **Upload** — Drag-and-drop file with 55-extension blocklist + magic byte validation
+1. **Upload** — Drag-and-drop file with 68-extension blocklist + magic byte validation
 2. **AI Question** — Describe what the image should contain (anthropic context)
-3. **Fingerprint** — Computes all 17 hash algorithms + 4 perceptual hashes automatically
-4. **Timestamp** — Creates an OpenTimestamps proof anchored to the Bitcoin blockchain
-5. **Watermark** — Invisible watermark embedding with password protection (algorithm selected based on image type)
-6. **Pixel Injection** — Injects the timestamp proof into pixel data using enhanced LSB
-7. **C2PA Signing** — Final step: wraps watermarked+pixel-injected image with C2PA manifest (C2PA must be LAST because canvas `toBlob()` strips C2PA chunks)
-8. **Done** — Download signed image + Digital Passport PDF with full provenance chain
-
-The pipeline includes smart field validation for phone (46-country dropdown with auto-detection via Intl APIs → timezone city map), email, website, social links, and music links, with per-field visual warnings.
+3. **User Info** — Name, phone (46-country dropdown with auto-detection), email, website, social/music links
+4. **Fingerprint** — Computes all 21 hash algorithms automatically
+5. **Timestamp** — Creates an OpenTimestamps proof anchored to the Bitcoin blockchain
+6. **Watermark** — Invisible watermark embedding with password protection (algorithm selected based on image type)
+7. **Pixel Injection** — Injects the timestamp proof into pixel data using enhanced LSB
+8. **C2PA Signing** — Final step: wraps watermarked+pixel-injected image with C2PA manifest (C2PA must be LAST because canvas `toBlob()` strips C2PA chunks)
+9. **Digital Passport** — Generates PDF certificate with full provenance chain
+10. **Done** — Download signed image + Certificate with all evidence
 
 ---
 
@@ -51,10 +57,12 @@ The pipeline includes smart field validation for phone (46-country dropdown with
 
 - **100% client-side**: No backend, no server uploads, no third-party authentication. All processing occurs in the browser or local CLI.
 - **CLI reuses browser algorithms**: The Node.js CLI loads browser JS files via `vm.runInContext()` with browser API polyfills (canvas, crypto.subtle, ImageData), avoiding code duplication.
-- **CDN libraries pinned with SRI**: jsPDF, docx, QRious, and JSZip are loaded from CDN with `integrity` hash + `crossorigin` attribute for subresource integrity.
+- **Dual-mode architecture**: SPA (Single Page App) via `index.html` with hash routing + MPA (Multi-Page App) with 20 standalone pages at `Style/pages/{name}/index.html`. The MPA router (`mpa-router.js`) enables seamless AJAX navigation between standalone pages.
+- **CDN libraries pinned with SRI**: jsPDF, docx, QRious, JSZip, LameJS, FFmpeg.wasm are loaded from CDN with `integrity` hash + `crossorigin` attribute for subresource integrity.
 - **C2PA is always the last step**: Because canvas `toBlob()` strips C2PA APP11/c2pa chunks, C2PA signing must be the final operation after all pixel-level modifications.
 - **Domain origin self-check**: Every browser JS file wraps its code in an IIFE that verifies `window.location` matches `redo-san.github.io`, `localhost`, or `127.0.0.1`. On untrusted domains, the code silently refuses to execute.
-- **Service Worker as security layer**: The SW blocks 55 dangerous extensions, enforces a 20-file JS whitelist, detects embedded URLs at 3 encoding levels (plain, single-encoded, double-encoded), and protects logo files from hotlinking.
+- **Service Worker as security layer**: The SW blocks 68+ dangerous extensions, enforces a ~75-file JS/CSS/YML/HTML/JSON whitelist, detects embedded URLs at 3 encoding levels (plain, single-encoded, double-encoded), and protects logo files from hotlinking.
+- **8-language internationalization**: Full UI translation in Arabic, German, English, Spanish, French, Japanese, Korean, and Chinese.
 
 ---
 
@@ -62,67 +70,124 @@ The pipeline includes smart field validation for phone (46-country dropdown with
 
 ```
 RedoSan-Authenticity/
-├── cli/                    # Node.js CLI (Commander.js)
-│   ├── index.js            # Entry point with 11 subcommands
-│   ├── utils.js            # Shared utilities (6-layer validation, stripC2PA, etc.)
-│   ├── menu.js             # Interactive numbered menu
-│   └── commands/           # CLI command handlers
-│       ├── fingerprint.js
-│       ├── metadata.js
-│       ├── watermark.js
-│       ├── timestamp.js
-│       ├── c2pa.js
-│       └── pixel_injection.js
-├── Fingerprint/            # Image hashing algorithms
-│   └── hashing.js          # 17 hash algos + 4 perceptual hashes
-├── Metadata/               # EXIF/XMP/IPTC reader
-│   └── metadata.js         # Metadata extraction
-├── Watermark/              # Core watermark algorithms
-│   ├── watermark.js        # Algorithm picker + common logic
-│   └── watermark_core.js   # 9 core algorithms
-├── Pixel_Injection/        # Pixel injection + advanced watermarking
-│   ├── pixel_injection.js  # Enhanced LSB, DCT, DWT + analysis
-│   ├── watermark_core_advanced.js  # 14+ advanced algorithms
-│   └── advanced_watermarking.js     # Advanced embedding
-├── C2PA/                   # Content Credentials
-│   └── c2pa.js             # Sign + read JPEG/PNG C2PA
-├── Timestamp/              # OpenTimestamps integration
-│   └── timestamp.js        # OTS create/verify/upgrade
-├── Style_Web_Page/         # Browser frontend
-│   ├── navigation.js       # SPA routing, SEO titles/descriptions
-│   ├── simplified.js       # Simplified mode 8-step wizard
-│   ├── professional.js     # Professional mode per-algorithm UI
-│   ├── fingerprint_ui.js   # Fingerprint UI handlers
-│   ├── watermark_advanced_ui.js  # Advanced watermark UI
-│   ├── advanced_watermarking.js  # Browser advanced watermark
-│   ├── metadata.js         # Browser metadata viewer
-│   ├── certificate.js      # Digital Passport PDF generation
-│   ├── shared.js           # Common utilities (SW register, escHtml, validation)
-│   ├── i18n.js             # Internationalization (AR/EN) + sanitizeHtml
-│   ├── style.css           # All styling
-│   └── lang/               # Translation files
-│       ├── en.json
-│       └── ar.json
-├── cli/tests/               # Test suite (node:test)
-│   ├── utils.test.js       # CLI utility tests (validation, stripC2PA)
-│   ├── fingerprint.test.js
-│   ├── metadata.test.js
-│   ├── watermark.test.js
-│   ├── pixel_injection.test.js
-│   └── c2pa.test.js
-├── .github/                # CI/CD + security automation
-│   ├── workflows/
-│   │   ├── ci.yml          # Test + coverage + npm audit
-│   │   ├── deploy-pages.yml# GitHub Pages deploy
-│   │   ├── stale.yml       # Auto-close stale issues/PRs
-│   │   └── labeler.yml     # Auto-label PRs
-│   ├── dependabot.yml      # Weekly npm + actions updates
-│   └── labeler.yml         # PR label rules
-├── sw.js                   # Service Worker (55 ext blocklist, JS whitelist, URL detection)
-├── 404.html                # Enhanced 404 with same threat detection as SW
-├── index.html              # Main SPA entry point
-├── package.json
-└── start.bat / start.sh    # Quick-start scripts
+├── cli/                              # Node.js CLI (Commander.js)
+│   ├── index.js                      # Entry point, 14+ subcommands
+│   ├── menu.js                       # Interactive menu, ANSI colors, readline
+│   ├── utils.js                      # Polyfills, file I/O, text extraction, PDF/DOCX helpers
+│   ├── commands/                     # CLI command handlers (12 files)
+│   │   ├── audio_watermark.js
+│   │   ├── c2pa.js
+│   │   ├── certificate.js
+│   │   ├── converter.js
+│   │   ├── did.js
+│   │   ├── document_watermark.js
+│   │   ├── fingerprint.js
+│   │   ├── forensic.js
+│   │   ├── id_forge.js
+│   │   ├── metadata.js
+│   │   ├── pixel_injection.js
+│   │   └── watermark.js
+│   ├── lib/id_forge.js               # CLI-specific ID generation
+│   └── tests/                        # Test suite (35 files, 277+ tests)
+│       ├── did_test.js / fingerprint_test.js / watermark_core_test.js
+│       ├── pixel_injection_test.js / advanced_watermarking_test.js
+│       ├── audio_watermark_core_test.js / c2pa_cbor_test.js / c2pa_advanced_test.js
+│       ├── document_watermark_test.js / document_watermark_ui_test.js
+│       ├── forensic_test.js / id_forge_test.js / certificate_test.js
+│       ├── converter_test.js / timestamp_test.js / metadata_test.js
+│       ├── text_extractor_test.js / remove_watermark_test.js
+│       └── e2e/                      # 16 end-to-end test files
+│           ├── e2e_navigation_test.js / e2e_watermark_test.js
+│           ├── e2e_audio_test.js / e2e_c2pa_test.js / e2e_did_test.js
+│           ├── e2e_certificate_test.js / e2e_docw_test.js
+│           ├── e2e_fingerprint_test.js / e2e_features_test.js
+│           ├── e2e_metadata_test.js / e2e_timestamp_test.js
+│           ├── e2e_pixel_injection_test.js / e2e_forensic_test.js
+│           ├── e2e_converter_removal_test.js / e2e_misc_pages_test.js
+│           └── e2e_music_persistence_test.js / e2e_hybrid_test.js
+├── Watermark/                        # Core watermark algorithms
+│   ├── watermark.js                  # 9 algorithms: LSB, DCT, Zero-bit, Fragile, Neural SS, Multi-bit, Patchwork, Adaptive, Statistical
+│   ├── watermark_core.js             # Pure algorithm math: DCT8x8, IDCT8x8, YCbCr, embed/extract
+│   └── utils.js                      # bits(), xor_bytes(), pw_key(), seededShuffle()
+├── Pixel_Injection/                  # 23 pixel algorithms in 4 categories
+│   ├── pixel_injection.js            # PixelInjection class
+│   ├── watermark_core_advanced.js    # WatermarkCore: spatial, frequency, deep_learning, professional
+│   ├── watermark_core_algorithms.js  # Algorithm-specific implementations
+│   ├── watermark_core_transforms.js  # DCT/DWT/DFT transforms
+│   ├── watermark_advanced_ui.js      # AdvancedWatermarkUI, robustness testing
+│   └── advanced_watermarking.js      # Alternative AdvancedWatermarking class
+├── Audio_Watermark/                  # Audio watermarking
+│   ├── audio_watermark.js            # 8 algorithms, capacity estimation
+│   └── audio_watermark_core.js       # WAV I/O, FFT, LSB/Phase/Echo/DSSS/QIM/DWT/Patchwork/DCT
+├── Document_Watermark/               # Document/text watermarking
+│   ├── document_watermark.js         # UI, embed/extract DOCX/PDF
+│   ├── document_watermark_report.js  # PDF/DOCX/HTML report generators
+│   ├── document_watermark_pdf.js     # PDF rebuild + export
+│   ├── document_watermark_core.js    # Whitespace, ZWC, synonym, line-shift, word-shift
+│   └── text_extractor.js             # DOCX/PDF/TXT extraction
+├── Fingerprint/                      # File hashing
+│   ├── hashing.js                    # 17 pure-JS cryptographic hashes
+│   ├── hashing_perceptual.js         # 4 perceptual hashes (ahash, dhash, phash, whash)
+│   ├── fingerprint_ui.js             # UI handlers, download in 7 formats
+│   └── hash_worker.js                # Web Worker
+├── C2PA/                             # C2PA provenance
+│   ├── c2pa.js                       # Read/write/verify C2PA, ECDSA signing
+│   └── cbor.js                       # Minimal CBOR encode/decode for COSE Sign1
+├── Decentralized_Identity_DID/
+│   └── did.js                        # DID:key, Base58, Ed25519/P-256/RSA key gen
+├── Certificate/                      # Digital Passport
+│   ├── certificate.js                # Main entry point
+│   ├── certificate_pdf.js            # PDF generation
+│   ├── certificate_docx.js           # DOCX generation
+│   ├── certificate_epub.js           # EPUB generation
+│   ├── certificate_ots.js            # OTS integration
+│   └── certificate_utils.js          # Shared utilities
+├── Timestamp/
+│   └── timestamp.js                  # OpenTimestamps create/verify/upgrade
+├── Metadata/
+│   └── metadata.js                   # EXIF reader, JPEG marker parser
+├── Forensic/
+│   ├── forensic.js                   # UI: ELA, noise heatmap, difference
+│   └── forensic_core.js              # ELA analysis, noise analysis, JPEG markers
+├── ID_Forge/
+│   └── id_forge.js                   # UUID v4/v7, ULID, NanoID, SWHID generator
+├── Converter/
+│   ├── converter.js                  # FFmpeg-based conversion (all formats)
+│   ├── ffmpeg.min.js                 # ffmpeg.wasm
+│   └── ffmpeg-worker.js              # Web Worker
+├── Assistant/
+│   ├── assistant.js                  # Raido chatbot: 80+ intent patterns (AR+EN)
+│   └── assistant_data.js             # Intent data
+├── Style/                            # Browser frontend
+│   ├── shared.js                     # Helpers, theme, drop zones, bot detection
+│   ├── shared_validation.js          # File validation, dangerous content
+│   ├── navigation.js                 # SPA routing, SEO titles/descriptions
+│   ├── simplified.js                 # 10-step wizard (bootstrap)
+│   ├── simplified_countries.js       # Country phone code data
+│   ├── simplified_helpers.js         # Step helper functions
+│   ├── simplified_renderers.js       # Step renderers
+│   ├── search.js                     # Site search index
+│   ├── i18n.js                       # Translation engine (8 languages)
+│   ├── music-player.js               # Audio player for background music
+│   ├── mpa-router.js                 # AJAX router for seamless audio across MPA pages
+│   ├── cli-handler.js                # CLI command execution from browser
+│   ├── style.css / responsive.css / rtl.css / music-player.css
+│   ├── lang/                         # 8 translation files
+│   │   ├── i18n-data.js + i18n-data-{ar,de,en,es,fr,ja,ko,zh}.js
+│   │   └── en.json, ar.json, fr.json, de.json, es.json, zh.json, ja.json, ko.json
+│   └── pages/                        # 19 standalone MPA pages
+│       ├── about/ / audio-watermark/ / c2pa/ / certificate/ / contact/
+│       ├── converter/ / did/ / document-watermark/ / fingerprint/ / forensic/
+│       ├── home/ / id_forge/ / metadata/ / pixel-injection/ / privacy/
+│       ├── search/ / social/ / timestamp/ / watermark/
+│       └── removal-tools/
+├── vendor/                           # Vendor libraries
+│   ├── jspdf.umd.min.js, qrious.min.js, jszip.min.js
+│   ├── pdf-lib.min.js, opentimestamps.min.js
+├── sw.js                             # Service Worker (68+ ext blocklist, ~75 JS whitelist, URL detection)
+├── 404.html                          # Threat-detection themed 404
+├── index.html                        # SPA entry point (hash routing, 20 sections)
+└── package.json                      # GPL-2.0, Node 20+
 ```
 
 ---
@@ -130,6 +195,7 @@ RedoSan-Authenticity/
 ## Related Resources
 
 - [GitHub Repository](https://github.com/Redo-San/RedoSan-Authenticity)
+- [Live Demo](https://redo-san.github.io/RedoSan-Authenticity/)
 - [Security Policy](https://github.com/Redo-San/RedoSan-Authenticity/security/policy)
 - [Latest Release](https://github.com/Redo-San/RedoSan-Authenticity/releases)
 - [Issue Tracker](https://github.com/Redo-San/RedoSan-Authenticity/issues)

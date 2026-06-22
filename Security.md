@@ -1,76 +1,104 @@
 # Security Architecture
 
-RedoSan Authenticity implements defense-in-depth across multiple layers: **Service Worker protection**, **6-layer file validation**, **domain origin self-check**, **XSS prevention**, **prototype pollution filtering**, and **secure coding practices**. This document describes each layer in detail.
+RedoSan Authenticity implements defense-in-depth across multiple layers: **Service Worker protection**, **6-layer file validation**, **domain origin self-check**, **XSS prevention**, **prototype pollution filtering**, **bot/automation detection**, **VPN detection**, and **secure coding practices**. This document describes each layer in detail.
 
 ---
 
 ## 1. Service Worker Security Layer
 
-The Service Worker (`sw.js`) acts as a reverse proxy for all network requests, enforcing three security policies:
+The Service Worker (`sw.js`) acts as a reverse proxy for all network requests, enforcing security policies across five whitelists:
 
-### 1.1 Dangerous Extension Blocklist (55 Extensions)
+### 1.1 Dangerous Extension Blocklist (68+ Extensions)
 
-The SW intercepts all `fetch` events and blocks requests whose URL path ends with any of 55 dangerous extensions:
+The SW intercepts all `fetch` events and blocks requests whose URL path ends with any dangerous extension:
 
-**Windows executables** (6): `.exe`, `.msi`, `.bat`, `.cmd`, `.ps1`, `.vbs`
-**Linux executables** (9): `.elf`, `.sh`, `.bin`, `.run`, `.appimage`, `.deb`, `.rpm`, `.flatpak`, `.snap`
-**Scripting languages** (12): `.py`, `.pl`, `.rb`, `.lua`, `.tcl`, `.awk`, `.php`, `.asp`, `.aspx`, `.jsp`, `.war`, `.js` (not in whitelist)
-**macOS** (2): `.dmg`, `.pkg`
-**Compiled/bytecode** (12): `.jar`, `.class`, `.wasm`, `.swf`, `.dll`, `.sys`, `.drv`, `.ocx`, `.cpl`, `.scr`, `.com`, `.pif`
-**Documents with macros** (5): `.docm`, `.xlsm`, `.pptm`, `.dotm`, `.xlam`
-**Other dangerous** (9): `.htaccess`, `.shtml`, `.cgi`, `.pl`, `.svg` (XSS vector), `.xml` (XXE vector), `.action`, `.gadget`, `.settingcontent-ms`
+**Windows executables** (11): `.exe`, `.msi`, `.bat`, `.cmd`, `.com`, `.scr`, `.pif`, `.msu`, `.msp`, `.reg`, `.inf`
+**Scripting** (14): `.ps1`, `.psm1`, `.psd1`, `.vbs`, `.vbe`, `.jse`, `.wsf`, `.wsh`, `.hta`, `.ws`, `.vb`, `.vba`, `.sh`, `.bash`
+**Linux/Unix executables** (9): `.elf`, `.so`, `.ko`, `.deb`, `.rpm`, `.run`, `.appimage`, `.flatpak`, `.snap`
+**macOS** (2): `.app`, `.dmg`
+**Compiled/bytecode** (7): `.dll`, `.ocx`, `.sys`, `.drv`, `.jar`, `.swf`, `.class`
+**Programming languages** (5): `.py`, `.pl`, `.rb`, `.lua`, `.tcl`, `.awk`
+**Documents with macros** (5): `.xls`, `.xlsx`, `.ppt`, `.pptx`, `.rtf`, `.odt`, `.ods`, `.odp`
+**Other dangerous** (5): `.gadget`, `.cpl`, `.mst`, `.action`, `.apk`
+**Archive** (1): `.zip`
 
-Any blocked request receives a **403 Forbidden** response with no content.
+Any blocked request receives a **403 Forbidden** response with a threat-detection themed HTML page.
 
-### 1.2 JavaScript Whitelist (20 Files)
+### 1.2 JavaScript Whitelist (~75+ Files)
 
 Only the following JS files are allowed to load. Any other `.js` request is blocked with 403:
 
-1. `/RedoSan-Authenticity/sw.js`
-2. `/RedoSan-Authenticity/404.html`
-3. `/RedoSan-Authenticity/Style_Web_Page/shared.js`
-4. `/RedoSan-Authenticity/Style_Web_Page/navigation.js`
-5. `/RedoSan-Authenticity/Style_Web_Page/simplified.js`
-6. `/RedoSan-Authenticity/Style_Web_Page/professional.js`
-7. `/RedoSan-Authenticity/Style_Web_Page/i18n.js`
-8. `/RedoSan-Authenticity/Style_Web_Page/fingerprint_ui.js`
-9. `/RedoSan-Authenticity/Style_Web_Page/watermark_advanced_ui.js`
-10. `/RedoSan-Authenticity/Style_Web_Page/advanced_watermarking.js`
-11. `/RedoSan-Authenticity/Style_Web_Page/metadata.js`
-12. `/RedoSan-Authenticity/Style_Web_Page/certificate.js`
-13. `/RedoSan-Authenticity/Watermark/watermark.js`
-14. `/RedoSan-Authenticity/Watermark/watermark_core.js`
-15. `/RedoSan-Authenticity/Pixel_Injection/pixel_injection.js`
-16. `/RedoSan-Authenticity/Pixel_Injection/watermark_core_advanced.js`
-17. `/RedoSan-Authenticity/Fingerprint/hashing.js`
-18. `/RedoSan-Authenticity/C2PA/c2pa.js`
-19. `/RedoSan-Authenticity/Timestamp/timestamp.js`
-20. `/RedoSan-Authenticity/Metadata/metadata.js`
+**Service Worker**: `sw.js`
+**Style/ (core UI)**: `shared.js`, `shared_validation.js`, `navigation.js`, `i18n.js`, `search.js`, `mpa-router.js`, `music-player.js`, `cli-handler.js`, `simplified.js`, `simplified_countries.js`, `simplified_helpers.js`, `simplified_renderers.js`
+**Watermark/**: `watermark.js`, `watermark_core.js`, `utils.js`
+**Pixel_Injection/**: `pixel_injection.js`, `watermark_core_advanced.js`, `watermark_core_algorithms.js`, `watermark_core_transforms.js`, `watermark_advanced_ui.js`, `advanced_watermarking.js`
+**Audio_Watermark/**: `audio_watermark.js`, `audio_watermark_core.js`
+**Document_Watermark/**: `document_watermark.js`, `document_watermark_core.js`, `document_watermark_report.js`, `document_watermark_pdf.js`, `text_extractor.js`
+**Fingerprint/**: `hashing.js`, `hashing_perceptual.js`, `fingerprint_ui.js`, `hash_worker.js`
+**C2PA/**: `c2pa.js`, `cbor.js`
+**Certificate/**: `certificate.js`, `certificate_pdf.js`, `certificate_docx.js`, `certificate_epub.js`, `certificate_ots.js`, `certificate_utils.js`
+**Timestamp/**: `timestamp.js`
+**Metadata/**: `metadata.js`
+**Forensic/**: `forensic.js`, `forensic_core.js`
+**ID_Forge/**: `id_forge.js`
+**Converter/**: `converter.js`, `ffmpeg-worker.js`, `ffmpeg.min.js`
+**Assistant/**: `assistant.js`, `assistant_data.js`
+**DID/**: `did.js`
+**lang/**: `i18n-data.js`, `i18n-data-ar.js`, `i18n-data-de.js`, `i18n-data-en.js`, `i18n-data-es.js`, `i18n-data-fr.js`, `i18n-data-ja.js`, `i18n-data-ko.js`, `i18n-data-zh.js`
+**vendor/**: `jspdf.umd.min.js`, `qrious.min.js`, `jszip.min.js`, `pdf-lib.min.js`, `opentimestamps.min.js`
+**config/**: `eslint.config.mjs`, `commitlint.config.mjs`, `madge.config.js`, `workbox-config.js`, `lighthouserc.js`, `jsdom-test-config.js`, `dev-server.js`
+**scripts/**: `fix-orphan-labels.js`
 
-### 1.3 Embedded URL Detection (3 Layers)
+### 1.3 CSS Whitelist (4 Files)
 
-The SW scans file content for embedded URLs at three encoding levels:
+Only whitelisted CSS files are allowed:
+- `/RedoSan-Authenticity/Style/style.css`
+- `/RedoSan-Authenticity/Style/rtl.css`
+- `/RedoSan-Authenticity/Style/responsive.css`
+- `/RedoSan-Authenticity/Style/music-player.css`
 
-**Layer 1 — Plain URLs**: Detects `://` in file content (e.g., `https://evil.com`)
+### 1.4 HTML Whitelist (22 Pages)
+
+The SW whitelists all SPA and MPA HTML pages:
+- `index.html` — SPA entry point
+- `404.html` — Custom error page
+- `Style/index.html` — Style directory entry
+- 19 standalone MPA pages under `Style/pages/{name}/index.html`
+
+### 1.5 YML/YAML Whitelist (60+ Files)
+
+All GitHub workflow files and configuration files are whitelisted individually.
+
+### 1.6 JSON Whitelist (8 Files)
+
+Configuration files: `package.json`, `package-lock.json`, `.markdownlint.json`, `.stylelintrc.json`, `backstop.json`, `biome.json`, `cspell.json`, `typedoc.json`.
+
+### 1.7 External CDN Whitelist (12 URLs)
+
+Cross-origin requests are only allowed for specific CDN URLs (jsPDF, docx, QRious, JSZip, LameJS, FFmpeg.wasm, C2PA WebAssembly).
+
+### 1.8 Embedded URL Detection (3 Layers)
+
+The SW scans URL paths for embedded URLs at three encoding levels:
+
+**Layer 1 — Plain URLs**: Detects `://` in the URL path
 **Layer 2 — Single-encoded URLs**: Detects `%3a%2f%2f` (URL-encoded `://`) and `%2f%2f` (URL-encoded `//`)
-**Layer 3 — Double-encoded URLs**: Uses `decodeURIComponent()` twice to detect triple-encoded patterns like `%253a%252f%252f`
+**Layer 3 — Double-encoded URLs**: Applies `decodeURIComponent()` twice to detect triple-encoded patterns like `%253a%252f%252f`
 
 After decoding, a regex checks for `//domain.` patterns (protocol-relative URLs with a dot after `//`).
 
-The detection order is: `decodeURIComponent → toLowerCase → detect` with a try-catch for non-UTF-8 content.
-
-### 1.4 Logo Hotlink Protection
+### 1.9 Logo Hotlink Protection
 
 Navigations to `/RedoSan-Authenticity/logo.png` or `/RedoSan-Authenticity/logo-black.png` are blocked with 403. The logos are only displayed via CSS `background-image` on `<div>` elements, preventing direct URL access.
 
 ---
 
-## 2. Six-Layer File Validation (CLI)
+## 2. Six-Layer File Validation (CLI + Browser)
 
-Every file processed by the CLI passes through 6 validation layers:
+Every file processed passes through 6 validation layers:
 
 ### Layer 1: Extension Check
-Checks the file extension against the 55-extension blocklist. Case-insensitive.
+Checks the file extension against the 68-extension blocklist. Case-insensitive.
 
 ### Layer 2: Magic Bytes
 Reads the first 4-8 bytes of the file and compares against known signatures:
@@ -93,20 +121,20 @@ For PDF files (magic bytes `25 50 44 46`):
 - Rejects files larger than 10 MB
 
 ### Layer 5: File Structure Verification
-- PNG: verifies the `IEND` chunk exists (file ends with `00 00 00 00 49 45 4E 44 AE 42 60 82`)
+- PNG: verifies the `IEND` chunk exists
 - JPEG: verifies the `EOI` marker `FF D9` exists in the last 4 bytes
 - Other formats: passes without verification
 
 ### Layer 6: Pooled Buffer Safety
 Uses `readFileBytes()` to read the file into a raw Buffer. This prevents pooled-Buffer reuse attacks where a previously freed buffer's contents could leak across requests.
 
-All layers can be bypassed with the `--allow-dangerous` flag.
+All layers can be bypassed with the `--allow-dangerous` flag on the CLI.
 
 ---
 
 ## 3. Domain Origin Self-Check
 
-All 20 browser JavaScript files include an IIFE at the top that performs a domain origin check:
+All browser JavaScript files include an IIFE at the top that performs a domain origin check:
 
 ```javascript
 (function(){
@@ -170,7 +198,7 @@ For text content (no HTML intended), `escHtml()` encodes:
 | `'` | `&#39;` |
 
 Used in:
-- `downloadBlob()` `attrSafe` parameter (was previously a naive `replace(/"/g, '&quot;')` that allowed `onclick=` via HTML entity decoding)
+- `downloadBlob()` `attrSafe` parameter
 - Pixel injection detection results (`JSON.stringify` → `escHtml()`)
 - Service Worker error messages
 
@@ -204,7 +232,7 @@ This prevents an attacker from polluting `Object.prototype` via crafted form fie
 ## 6. Integer Overflow / NaN Protection
 
 ### 6.1 NaN Bounds Check Bypass (CVE-analog C1)
-In `watermark.js` and `cli/commands/watermark.js`, `parseInt()` is called on user-supplied data length. `parseInt` returns `NaN` for non-numeric input, and `NaN <= 0` is `false`, which would bypass bounds checks:
+In `watermark.js` and CLI handlers, `parseInt()` is called on user-supplied data length. `parseInt` returns `NaN` for non-numeric input, and `NaN <= 0` is `false`, which would bypass bounds checks:
 
 ```javascript
 // Vulnerable: if dlen is NaN, this check passes
@@ -226,7 +254,7 @@ var key = ((arr[0] << 24) | (arr[1] << 16) | (arr[2] << 8) | arr[3]) >>> 0;
 ```
 
 ### 6.3 Missing Radix in parseInt (M3)
-All 30+ `parseInt` calls across 5 files (`watermark_core.js`, `advanced_watermarking.js`, `watermark_core_advanced.js`, `simplified.js`, `watermark.js`) were audited and given explicit radix parameters (2 for binary, 10 for decimal).
+All 30+ `parseInt` calls across the codebase were audited and given explicit radix parameters (2 for binary, 10 for decimal).
 
 ### 6.4 Signed Integer in `unpack32()`
 The `unpack32()` function in `shared.js` now uses `>>> 0` to ensure unsigned 32-bit values, preventing negative values from being used as loop bounds or array indices.
@@ -244,7 +272,7 @@ if (charCode === 0) break;
 // Fixed: continues reading all bytes, nulls are valid data
 ```
 
-This was fixed in `pixel_injection.js:785` and 4 instances in `watermark_core_advanced.js`.
+This was fixed across all pixel injection and advanced watermarking modules.
 
 ---
 
@@ -279,7 +307,25 @@ The file is already validated at upload time. Removing the redundant event elimi
 
 ---
 
-## 10. Input Validation
+## 10. Bot / Automation Detection
+
+The browser UI includes detection for automated browsers:
+
+- `checkAutomation()` — Detects headless Chrome, Puppeteer, Playwright, Selenium
+- `showBotOverlay()` — Displays a warning overlay when automation is detected
+- Detection methods: `navigator.webdriver`, `navigator.plugins.length`, `navigator.languages`, `chrome.app`, `window.callPhantom`, `window._selenium`, etc.
+
+---
+
+## 11. VPN Detection
+
+- `detectWebRTCIPs()` — Uses WebRTC to detect local/public IP mismatch
+- `startAsyncVPNDetection()` — Asynchronous VPN/proxy detection with timeout
+- Results are displayed in the UI for user awareness, not used for blocking
+
+---
+
+## 12. Input Validation
 
 ### Phone
 - Digits-only enforced with warning on non-digit input
@@ -304,26 +350,26 @@ The file is already validated at upload time. Removing the redundant event elimi
 
 ---
 
-## 11. Dependency Security
+## 13. Dependency Security
 
 | Measure | Detail |
 |---------|--------|
-| **Dependabot** | Weekly npm + Actions updates, 5/3 PR limit |
+| **Dependabot** | Weekly npm + Actions updates, configurable PR limit |
 | **npm audit** | Run in CI with `continue-on-error: true` |
-| **Tar override** | `tar` overridden to 7.5.15 to fix 6 CVEs |
-| **Password derivation** | `crypto.pbkdf2Sync` with 100,000 iterations (was SHA256) |
+| **Overrides** | `tar` (7.5.15), `serialize-javascript` (7.0.6), `glob` (13.0.6), `got` (11.8.5), `tmp` (0.2.7), `uuid` (14.0.0), `js-yaml` (4.2.0), `markdown-it` (14.2.0), `smol-toml` (1.6.1) |
+| **Password derivation** | `crypto.pbkdf2Sync` with 100,000 iterations |
 | **No external secrets** | C2PA test key is embedded (well-known, not for production) |
-| **CDN SRI** | All CDN scripts use `integrity` hash + `crossorigin` |
+| **CDN SRI** | All CDN scripts use `integrity` hash + `crossorigin` attribute |
 
 ---
 
-## 12. Code Quality
+## 14. Code Quality
 
 | Metric | Status |
 |--------|--------|
-| **CodeQL alerts** | 0 open (30 resolved: 13 fixed, 17 dismissed with suppression comments) |
+| **CodeQL alerts** | 0 open (30+ resolved) |
 | **Dependabot alerts** | 0 open |
 | **Secret Scanning** | 0 open |
-| **Unit tests** | 70 passing (Node 20 + 22) |
-| **Coverage** | ~55% (CLI: 88%, commands: 70%) |
+| **Unit tests** | 277+ passing across 35 test files (Node 20 + 22) |
+| **CI/CD workflows** | 58+ active workflows |
 | **Linting suppression** | `// codeql[js/rule-id]` format for intentional code patterns |
