@@ -63,7 +63,7 @@ The SW whitelists all SPA and MPA HTML pages:
 - `index.html` — SPA entry point
 - `404.html` — Custom error page
 - `Style/index.html` — Style directory entry
-- 19 standalone MPA pages under `Style/pages/{name}/index.html`
+- 21 standalone MPA pages under `Style/pages/{name}/index.html`
 
 ### 1.5 YML/YAML Whitelist (60+ Files)
 
@@ -370,6 +370,6 @@ The browser UI includes detection for automated browsers:
 | **CodeQL alerts** | 0 open (30+ resolved) |
 | **Dependabot alerts** | 0 open |
 | **Secret Scanning** | 0 open |
-| **Unit tests** | 277+ passing across 35 test files (Node 20 + 22) |
-| **CI/CD workflows** | 58+ active workflows |
+| **Unit tests** | 3,500+ passing across 58 unit files + 37 E2E suites (Node 22 + 24) |
+| **CI/CD workflows** | 59 active workflows |
 | **Linting suppression** | `// codeql[js/rule-id]` format for intentional code patterns |

@@ -10,7 +10,19 @@ RedoSan Authenticity is an all-in-one authenticity verification suite designed f
 
 The project evolved from a Python proof-of-concept into a production-grade JavaScript application with a dual-interface design: a **Simplified Mode** (10-step wizard) for one-click pipeline execution and a **Professional Mode** with per-algorithm control. The browser also features an **MPA (Multi-Page Application)** architecture where each tool has its own standalone page at `Style/pages/{name}/index.html`, allowing direct linking and deep navigation.
 
-The suite includes **15+ tools**, **277+ passing tests** across **35 test files**, **58+ CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
+The suite includes **21 tools**, **3,500+ passing tests** across **58 unit test files + 37 E2E suites**, **59 CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
+
+---
+
+## What's New in v1.7
+
+- **Face Biometric (21st tool)** — Register and verify face biometric descriptors for visual rights protection. Detection, registration, and matching all run in-browser — nothing is uploaded.
+- **Pixel Injection reliability** — Colors fully restored after embedding; extraction round-trip fixed for all algorithms (DCT/DFT/DWT/Hybrid); secret-file-only input enforced with an embed-capacity guard.
+- **Live-site stability** — Production breakdowns fixed (downloads, MPA navigation, i18n, caching); MPA router hides stale results on page swap; wizard lazy-load; MPA drop zones.
+- **Security hardening** — nanoid pinned to patched versions, js-yaml upgraded, 10 npm audit vulnerabilities patched, 30 zizmor alerts closed, `npm ci` lockfile enforcement, GitHub Action SHAs pinned to real tag commits.
+- **i18n quality** — 68 Arabic mistranslations corrected, i18n value-change detection + automatic sync, LibreTranslate translation backend.
+- **CI modernization** — Gemini CLI review workflow; obsolete OpenRouter review removed; dev tooling centralized in `.tools/Developer_Toolkit`.
+- **Certificate fix** — didSig object bug and phonecode null-safety.
 
 ---
 
@@ -30,6 +42,7 @@ The suite includes **15+ tools**, **277+ passing tests** across **35 test files*
 | **Decentralized ID (DID)** | ✅ | ✅ | DID:key generation (Ed25519, P-256, RSA), Base58 encoding, signing & verification |
 | **Digital Passport** | ✅ | ✅ | PDF/DOCX/EPUB certificate with QR code, fingerprint/watermark/C2PA evidence, user info |
 | **File Converter** | ✅ | ✅ | FFmpeg.wasm-based conversion between image/audio/video formats |
+| **Face Biometric** | ✅ | ❌ | Register & verify face biometric descriptors for visual rights protection (detection, registration, matching) |
 | **ID Forge** | ✅ | ✅ | UUID v4/v7, ULID, NanoID, SWHID generators with bulk mode |
 | **AI Pipeline** | ✅ | ❌ | 10-step wizard: Upload → AI Question → User Info → Fingerprint → Timestamp → Watermark → Pixel Injection → C2PA → Certificate → Done |
 | **Assistant Chatbot** | ✅ | ❌ | Raido bilingual (AR/EN) chatbot with 80+ intent patterns |
@@ -57,7 +70,7 @@ The simplified mode provides a guided **10-step wizard** that automates the enti
 
 - **100% client-side**: No backend, no server uploads, no third-party authentication. All processing occurs in the browser or local CLI.
 - **CLI reuses browser algorithms**: The Node.js CLI loads browser JS files via `vm.runInContext()` with browser API polyfills (canvas, crypto.subtle, ImageData), avoiding code duplication.
-- **Dual-mode architecture**: SPA (Single Page App) via `index.html` with hash routing + MPA (Multi-Page App) with 20 standalone pages at `Style/pages/{name}/index.html`. The MPA router (`mpa-router.js`) enables seamless AJAX navigation between standalone pages.
+- **Dual-mode architecture**: SPA (Single Page App) via `index.html` with hash routing + MPA (Multi-Page App) with 21 standalone pages at `Style/pages/{name}/index.html`. The MPA router (`mpa-router.js`) enables seamless AJAX navigation between standalone pages and hides stale results on page swap.
 - **CDN libraries pinned with SRI**: jsPDF, docx, QRious, JSZip, LameJS, FFmpeg.wasm are loaded from CDN with `integrity` hash + `crossorigin` attribute for subresource integrity.
 - **C2PA is always the last step**: Because canvas `toBlob()` strips C2PA APP11/c2pa chunks, C2PA signing must be the final operation after all pixel-level modifications.
 - **Domain origin self-check**: Every browser JS file wraps its code in an IIFE that verifies `window.location` matches `redo-san.github.io`, `localhost`, or `127.0.0.1`. On untrusted domains, the code silently refuses to execute.
@@ -88,7 +101,7 @@ RedoSan-Authenticity/
 │   │   ├── pixel_injection.js
 │   │   └── watermark.js
 │   ├── lib/id_forge.js               # CLI-specific ID generation
-│   └── tests/                        # Test suite (35 files, 277+ tests)
+│   └── tests/                        # Test suite (58 unit files + 37 E2E suites, 3,500+ tests)
 │       ├── did_test.js / fingerprint_test.js / watermark_core_test.js
 │       ├── pixel_injection_test.js / advanced_watermarking_test.js
 │       ├── audio_watermark_core_test.js / c2pa_cbor_test.js / c2pa_advanced_test.js
@@ -96,7 +109,7 @@ RedoSan-Authenticity/
 │       ├── forensic_test.js / id_forge_test.js / certificate_test.js
 │       ├── converter_test.js / timestamp_test.js / metadata_test.js
 │       ├── text_extractor_test.js / remove_watermark_test.js
-│       └── e2e/                      # 16 end-to-end test files
+│       └── e2e/                      # 37 end-to-end test files (incl. MPA suite)
 │           ├── e2e_navigation_test.js / e2e_watermark_test.js
 │           ├── e2e_audio_test.js / e2e_c2pa_test.js / e2e_did_test.js
 │           ├── e2e_certificate_test.js / e2e_docw_test.js
@@ -125,6 +138,10 @@ RedoSan-Authenticity/
 │   ├── document_watermark_pdf.js     # PDF rebuild + export
 │   ├── document_watermark_core.js    # Whitespace, ZWC, synonym, line-shift, word-shift
 │   └── text_extractor.js             # DOCX/PDF/TXT extraction
+├── Face_Biometric/                   # Face biometric rights protection
+│   ├── face_engine.js                # Face detection + matching
+│   ├── face_registry.js              # Registered face storage
+│   └── face_ui.js                    # UI handlers
 ├── Fingerprint/                      # File hashing
 │   ├── hashing.js                    # 17 pure-JS cryptographic hashes
 │   ├── hashing_perceptual.js         # 4 perceptual hashes (ahash, dhash, phash, whash)
@@ -175,9 +192,9 @@ RedoSan-Authenticity/
 │   ├── lang/                         # 8 translation files
 │   │   ├── i18n-data.js + i18n-data-{ar,de,en,es,fr,ja,ko,zh}.js
 │   │   └── en.json, ar.json, fr.json, de.json, es.json, zh.json, ja.json, ko.json
-│   └── pages/                        # 19 standalone MPA pages
+│   └── pages/                        # 21 standalone MPA pages
 │       ├── about/ / audio-watermark/ / c2pa/ / certificate/ / contact/
-│       ├── converter/ / did/ / document-watermark/ / fingerprint/ / forensic/
+│       ├── converter/ / did/ / document-watermark/ / face-biometric/ / fingerprint/ / forensic/
 │       ├── home/ / id_forge/ / metadata/ / pixel-injection/ / privacy/
 │       ├── search/ / social/ / timestamp/ / watermark/
 │       └── removal-tools/

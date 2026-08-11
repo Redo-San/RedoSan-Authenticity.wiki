@@ -14,7 +14,7 @@ Journalists verifying photo authenticity, artists proving ownership of digital a
 Yes, it is open-source under the **GPL-2.0 license**. You can use it, modify it, and distribute it freely, provided you comply with the license terms.
 
 ### Is it production-ready?
-The project is stable. All **277+ tests** pass across **35 test files**, 58+ CI/CD workflows enforce code quality, 30+ CodeQL alerts are resolved (0 open), and all core algorithms are functionally complete. The tool is actively maintained with regular updates.
+The project is stable. All **3,500+ tests** pass across **58 unit test files + 37 E2E suites**, 59 CI/CD workflows enforce code quality, 30+ CodeQL alerts are resolved (0 open), and all core algorithms are functionally complete. The tool is actively maintained with regular updates.
 
 ### Does it work offline?
 The browser version requires an internet connection for the initial page load (to load CDN libraries: jsPDF, docx, QRious, JSZip, LameJS, FFmpeg.wasm). After that, all processing is local. The CLI version works fully offline once dependencies are installed.

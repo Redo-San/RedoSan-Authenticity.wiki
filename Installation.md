@@ -121,7 +121,7 @@ Then open `http://localhost:8080` in your browser. The Service Worker will regis
 
 ## Running Tests
 
-The project uses Node.js built-in `node:test` (zero external test dependencies). The full suite includes **35 test files** with **277+ tests**:
+The project uses Node.js built-in `node:test` (zero external test dependencies). The full suite includes **58 unit test files + 37 E2E suites** with **3,500+ tests**:
 
 ```bash
 # Run all tests (sequential, 2-minute timeout per test suite)
@@ -160,7 +160,7 @@ The repository includes **58+ GitHub Actions workflows** covering CI, security, 
 
 | Category | Workflows |
 |----------|-----------|
-| **Core** | `ci.yml` (tests on Node 20/22, coverage), `lint.yml` (ESLint + Biome + htmlhint), `deploy-pages.yml` |
+| **Core** | `ci.yml` (tests on Node 22/24, coverage), `lint.yml` (ESLint + Biome + htmlhint), `deploy-pages.yml` |
 | **Security** | `security.yml` (Semgrep + TruffleHog + sonarjs + npm audit), `codeql.yml`, `zizmor.yml`, `scorecards.yml`, `malware-scan.yml`, `dependency-review.yml`, `abom.yml`, `secret-scanner.yml`, `pwn-hunter.yml`, `permissions-sheriff.yml` |
 | **Quality** | `a11y.yml` (Pa11y + axe-core), `performance.yml` (Lighthouse CI), `dom-review.yml`, `css-lint.yml`, `prettier-check.yml`, `html-hint.yml`, `js-syntax-check.yml`, `cross-ref-check.yml` |
 | **Maintenance** | `broken-links.yml`, `dead-css.yml`, `todo-issues.yml`, `stale.yml`, `translate.yml`, `spell-check.yml`, `cspell-check.yml`, `markdownlint.yml`, `depcheck.yml`, `typedoc-check.yml`, `backstop.yml`, `size-limit.yml`, `madge-check.yml` |

@@ -12,7 +12,7 @@ This document describes the internal architecture of RedoSan Authenticity, cover
 │  ┌──────────────┐  ┌────────────────┐  ┌────────────────────────┐  │
 │  │ CLI (Node.js) │  │ Simplified     │  │ Professional Mode      │  │
 │  │ Commander.js  │  │ Mode (Browser) │  │ (Browser SPA + MPA)   │  │
-│  │ 14 commands   │  │ 10-step wizard │  │ 15 standalone pages   │  │
+│  │ 12 commands   │  │ 10-step wizard │  │ 21 standalone pages   │  │
 │  └──────┬───────┘  └───────┬────────┘  └───────┬───────────────┘  │
 └─────────┼──────────────────┼──────────────────┼──────────────────┘
           │                  │                  │
@@ -215,7 +215,7 @@ The `popstate` event listener restores UI state:
 | `{ page: 'watermark' }` | Show watermark tool |
 | `{ page: 'fingerprint' }` | Show fingerprint tool |
 | `{ page: 'about' }` | Show about page |
-| ... 20 page IDs total | |
+| ... 21 page IDs total | |
 
 SEO is handled via `PAGE_TITLES` and `PAGE_DESCS` maps in `navigation.js`. On every `showPage()` call, `document.title` and the `<meta name="description">` tag are updated.
 

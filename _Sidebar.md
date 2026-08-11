@@ -1,9 +1,10 @@
-**RedoSan Authenticity v1.6**
+**RedoSan Authenticity v1.7**
 
 - [[Home]]
 - [[Installation]]
 - [[Usage Guide]]
 - [[Architecture]]
+- [[Face Biometric]]
 - [[Security]]
 - [[API Reference]]
 - [[FAQ]]
