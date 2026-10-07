@@ -2,16 +2,18 @@
 
 This guide covers setting up RedoSan Authenticity for CLI usage, browser development, and GitHub Pages deployment.
 
+> **npm status (v2.0.0)**: the package `redosan-authenticity-cli` is fully prepared for npm (bin wiring, staged-publish workflow with OIDC + 2FA approval) but is **not yet published**. Until the first publish, install from source as described below.
+
 ---
 
 ## Prerequisites
 
 | Dependency | Version | Required For |
 |------------|---------|-------------|
-| **Node.js** | 20.x or 22.x | CLI execution, testing |
+| **Node.js** | >= 22.14.0 (22 or 24 recommended; CI runs both) | CLI execution, testing |
 | **npm** | 10+ | Package management |
 | **Git** | Any | Cloning the repository |
-| **Cairo/Pango/GIF/LibRSVG** | System libraries | `canvas` native addon |
+| **Cairo/Pango/GIF/LibRSVG** | System libraries | `canvas` native addon (Linux/macOS) |
 
 ---
 
@@ -43,7 +45,7 @@ sudo apt-get install -y libcairo2-dev libjpeg-turbo8-dev libpango1.0-dev libgif-
 npm install
 ```
 
-This installs all dependencies including `canvas` (3.2.3), `commander` (14.0.3), `c8` (dev dependency for coverage), `pdfkit`, `docx`, `qrcode`, and `jszip`.
+This installs all dependencies including `canvas` (^3.2.3), `commander` (^14.0.3), `docx` (^9.7.2), `pdfkit`, `qrcode`, `jszip`, and `acorn`.
 
 ### 4. Link the CLI Globally (Optional)
 
@@ -51,7 +53,7 @@ This installs all dependencies including `canvas` (3.2.3), `commander` (14.0.3),
 npm link
 ```
 
-This makes the `redosan` command available anywhere in your terminal.
+This makes the `redosan` command available anywhere in your terminal. Without linking, run commands directly with `node cli/index.js <command>`.
 
 ### 5. Verify Installation
 
@@ -59,27 +61,31 @@ This makes the `redosan` command available anywhere in your terminal.
 redosan --help
 ```
 
-You should see the help menu with 14+ subcommands:
+You should see the help menu with 14 subcommands:
 
 ```
 Commands:
-  fingerprint         Generate cryptographic fingerprints (hashes) for a file
-  watermark           Embed or extract invisible watermarks in images
-  metadata            Read metadata (EXIF, dimensions, format) from an image
-  timestamp           Create or verify OpenTimestamps (.ots) proofs
-  c2pa                Sign, read, or verify C2PA provenance metadata
-  pixel-injection     Advanced spatial/frequency/DL watermark algorithms (23 algorithms)
-  audio-watermark     Embed or extract watermarks in WAV audio files
-  forensic            Analyze image tamper signals (ELA, noise, JPEG structure)
-  did                 Generate DID keypair or sign a file fingerprint
-  certificate         Generate a Digital Passport certificate
-  document-watermark  Embed or extract invisible watermarks in text documents
-  converter           Convert image/audio files between formats
-  upgrade             Upgrade an incomplete .ots timestamp proof
-  tools               Check availability of external tools
-  menu                Launch interactive numbered menu
-  help                Display help for command
+  fingerprint [options] <file>               Generate cryptographic fingerprints (hashes) for a file
+  watermark                                  Embed or extract invisible watermarks in images
+  metadata [options] <file>                  Read metadata (EXIF, dimensions, format) from an image
+  timestamp [options] <action> <file>        Create or verify OpenTimestamps (.ots) proofs
+  c2pa [options] <action> <file>             Sign, read, or verify C2PA provenance metadata
+  pixel-injection [options] <action>         Advanced spatial/frequency/DL watermark algorithms (23 algorithms)
+  audio-watermark [options] <action> <file>  Embed or extract watermarks in WAV audio files
+  forensic [options] <file>                  Analyze image tamper signals (ELA, noise inconsistency, JPEG structure, copy-move)
+  did [options] <action> [file]              Generate DID keypair or sign a file fingerprint
+  certificate [options] <file>               Generate a Digital Passport certificate from an image and identity data
+  document-watermark [options] <action>      Embed or extract invisible watermarks in text documents
+  converter [options] <file>                 Convert image/audio files between formats
+  upgrade [options] <file>                   Upgrade an incomplete .ots timestamp proof via calendar aggregator
+  tools                                      Check availability of external tools (exiftool, sox, ImageMagick, etc.)
+  help [command]                             display help for command
 ```
+
+Two helpers are **not** subcommands:
+
+- **Interactive menu**: `node cli/menu.js` (numbered menu wrapping the CLI)
+- **ID Forge**: `node cli/lib/id_forge.js <uuidv4|uuidv7|ulid|swhid|nanoid|all> [count|file] [--json|--csv]`
 
 ---
 
@@ -91,19 +97,13 @@ No installation is required for the browser version. The tool runs entirely in t
 
 Visit [https://redo-san.github.io/RedoSan-Authenticity/](https://redo-san.github.io/RedoSan-Authenticity/)
 
-Individual MPA pages are also accessible directly:
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/watermark/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/audio-watermark/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/fingerprint/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/pixel-injection/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/c2pa/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/did/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/certificate/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/forensic/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/converter/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/id_forge/`
-- `https://redo-san.github.io/RedoSan-Authenticity/Style/pages/document-watermark/`
-- (and 8 more: about, contact, home, metadata, privacy, search, social, timestamp)
+Individual MPA pages are also accessible directly (23 pages in total):
+
+- `.../Style/pages/home/` · `about/` · `contact/` · `privacy/` · `search/` · `social/`
+- `.../Style/pages/fingerprint/` · `watermark/` · `pixel-injection/` · `audio-watermark/` · `document-watermark/`
+- `.../Style/pages/metadata/` · `timestamp/` · `c2pa/` · `forensic/` · `did/` · `certificate/`
+- `.../Style/pages/converter/` · `id_forge/` · `removal-tools/`
+- `.../Style/pages/face-biometric/` · `iris-biometric/` · `voice-biometric/`
 
 ### Option B: Local Development Server
 
@@ -121,52 +121,58 @@ Then open `http://localhost:8080` in your browser. The Service Worker will regis
 
 ## Running Tests
 
-The project uses Node.js built-in `node:test` (zero external test dependencies). The full suite includes **58 unit test files + 37 E2E suites** with **3,500+ tests**:
+The project uses Node.js built-in `node:test` (zero external test dependencies) plus Playwright for E2E. The full suite includes **107 unit test files + 59 E2E suites** with **6,200+ tests**:
 
 ```bash
 # Run all tests (sequential, 2-minute timeout per test suite)
 npm test
 
-# Run core tests only
+# Run core tests only (includes face biometric suite)
 npm run test:core
 
-# Run with coverage
+# Run with coverage (c8)
 npm run coverage
 
-# Run individual test files
+# Biometric suites
+npm run test:face
+npm run test:voice
+
+# Individual test files
 node --test cli/tests/did_test.js
 node --test cli/tests/fingerprint_test.js
-node --test cli/tests/audio_watermark_core_test.js
-node --test cli/tests/document_watermark_test.js
 ```
 
-Test output uses TAP format. Tests run on both Node.js 20 and 22 in CI.
+Test output uses TAP format. CI runs tests on **Node.js 22 and 24** (required checks: `unit (22)`, `unit (24)`).
 
-**Test suites**:
-- **Core**: did, fingerprint, id_forge, watermark_core, forensic (87 tests)
-- **Pixel**: pixel_injection (30 tests)
-- **Advanced WM**: advanced_watermarking (29 tests)
-- **C2PA**: c2pa_cbor, c2pa_advanced (55 tests)
-- **Audio**: audio_watermark_core (16 tests)
-- **Document**: document_watermark, document_watermark_ui (49 tests)
-- **E2E**: 16 end-to-end test files covering all tools
-- **Additional**: converter, timestamp, metadata, certificate, text_extractor
+**Test scripts** (from `package.json`):
+
+| Script | Scope |
+|--------|-------|
+| `npm test` | Full chain: core, pixel, advwm, c2pa, audio, docw, conv, ts, meta, cert, txtxt, cli, e2e-all |
+| `npm run test:core` | did, fingerprint, id_forge, watermark_core, forensic + face suite |
+| `npm run test:cli` | CLI command + export suites |
+| `npm run test:face` / `test:voice` | Biometric suites (engine, crypto, liveness, anti-spoof, UI, …) |
+| `npm run test:e2e-all` | All Playwright/node E2E suites (600s timeout) |
+| `npm run test:e2e-mpa` | MPA standalone page suites |
+| `npm run test:e2e-voice-biometric` | Voice biometric MPA suite |
+| `npm run coverage` | c8 coverage report |
 
 ---
 
 ## CI/CD Pipeline
 
-The repository includes **58+ GitHub Actions workflows** covering CI, security, quality, maintenance, and community management:
+The repository includes **77 GitHub Actions workflows** covering CI, security, quality, maintenance, and community management:
 
-| Category | Workflows |
+| Category | Workflows (selected) |
 |----------|-----------|
-| **Core** | `ci.yml` (tests on Node 22/24, coverage), `lint.yml` (ESLint + Biome + htmlhint), `deploy-pages.yml` |
-| **Security** | `security.yml` (Semgrep + TruffleHog + sonarjs + npm audit), `codeql.yml`, `zizmor.yml`, `scorecards.yml`, `malware-scan.yml`, `dependency-review.yml`, `abom.yml`, `secret-scanner.yml`, `pwn-hunter.yml`, `permissions-sheriff.yml` |
-| **Quality** | `a11y.yml` (Pa11y + axe-core), `performance.yml` (Lighthouse CI), `dom-review.yml`, `css-lint.yml`, `prettier-check.yml`, `html-hint.yml`, `js-syntax-check.yml`, `cross-ref-check.yml` |
-| **Maintenance** | `broken-links.yml`, `dead-css.yml`, `todo-issues.yml`, `stale.yml`, `translate.yml`, `spell-check.yml`, `cspell-check.yml`, `markdownlint.yml`, `depcheck.yml`, `typedoc-check.yml`, `backstop.yml`, `size-limit.yml`, `madge-check.yml` |
-| **PR Management** | `pr-title-lint.yml`, `auto-assign.yml`, `pr-size-label.yml`, `labeler.yml`, `branch-name-lint.yml`, `pr-body-check.yml`, `pr-stats.yml`, `issue-labeler.yml` |
-| **AI Review** | `code-review-openrouter.yml`, `gemini-analysis.yml`, `codebase-audit.yml`, `openrouter-analysis.yml`, `ollama-analysis.yml`, `semgrep.yml` |
-| **Community** | `welcome.yml`, `a11y-fix.yml`, `copilot-setup-steps.yml`, `console-log-detector.yml` |
+| **Core** | `ci.yml` (tests on Node 22/24, coverage), `lint.yml`, `deploy-pages.yml` |
+| **Security** | `security.yml` (Semgrep + TruffleHog + npm audit), `codeql.yml`, `zizmor.yml`, `scorecards.yml`, `dependency-review.yml`, `secret-scanner.yml`, `permissions-sheriff.yml` |
+| **Quality** | `a11y.yml` (Pa11y + axe-core), `performance.yml` (Lighthouse CI), `css-lint.yml`, `prettier-check.yml`, `html-hint.yml`, `cross-ref-check.yml` |
+| **Maintenance** | `broken-links.yml`, `todo-issues.yml`, `stale.yml`, `translate.yml`, `spell-check.yml`, `cspell-check.yml`, `markdownlint.yml`, `depcheck.yml`, `size-limit.yml`, `madge-check.yml` |
+| **PR Management** | `pr-title-lint.yml`, `auto-assign.yml`, `pr-size-label.yml`, `labeler.yml`, `branch-name-lint.yml`, `pr-body-check.yml`, `issue-labeler.yml` |
+| **AI Review** | `code-review-openrouter.yml`, `gemini-analysis.yml`, `codebase-audit.yml`, `ollama-analysis.yml`, `semgrep.yml` |
+| **Release / npm** | `release.yml` (draft + git-cliff changelog + SBOM), `staged.yml` (OIDC staged npm publish), `milestone.yml` |
+| **Community** | `welcome.yml`, `a11y-fix.yml`, `console-log-detector.yml` |
 
 Dependabot is configured for weekly npm and GitHub Actions dependency updates.
 
@@ -177,14 +183,18 @@ Dependabot is configured for weekly npm and GitHub Actions dependency updates.
 When running locally, the Service Worker requires either `localhost`, `127.0.0.1`, or `redo-san.github.io` as the hostname. All browser JS files include a domain origin self-check that prevents execution on untrusted domains.
 
 The Service Worker maintains whitelists for:
-- **~75+ JS files** in the JavaScript whitelist
-- **4 CSS files** in the CSS whitelist
+
+- **120+ JS files** in the JavaScript whitelist
+- **50 CSS files** in the CSS whitelist
 - **60+ YML/YAML files** in the workflow/config whitelist
-- **19 HTML pages** + index.html + 404.html in the HTML whitelist
-- **8 JSON files** in the JSON whitelist
-- **12 external CDN URLs** in the external whitelist
+- **27 HTML pages** in the HTML whitelist
+- **18 JSON files** in the JSON whitelist
+- **20+ external CDN URLs** in the external whitelist
+
+and blocks **60+ dangerous extensions** (`.exe`, `.sh`, `.py`, `.elf`, etc.). See [[Security]] for the full threat model.
 
 If you see a blank page or console errors when running from a different IP or custom domain, check that:
+
 1. You are accessing via `localhost` or `127.0.0.1`
 2. The Service Worker is registered (check Application → Service Workers in DevTools)
 3. All JS files are in the expected paths
@@ -226,3 +236,13 @@ node --test --test-concurrency=1 --test-timeout=600000
 # Kill the process using the port (e.g., 8080)
 npx kill-port 8080
 ```
+
+---
+
+## Related
+
+- [[Home]]
+- [[Usage Guide]]
+- [[Architecture]]
+- [[API Reference]]
+- [[FAQ]]

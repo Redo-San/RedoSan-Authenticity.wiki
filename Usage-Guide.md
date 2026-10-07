@@ -9,37 +9,19 @@ RedoSan Authenticity provides three interfaces: a **Node.js CLI**, a **Simplifie
 ### Interactive Menu
 
 ```bash
-redosan menu
+node cli/menu.js
 ```
 
-Launches a numbered interactive menu with 14+ options:
-
-```
-[1]  Fingerprint
-[2]  Metadata
-[3]  Watermark
-[4]  Pixel Injection
-[5]  Audio Watermark
-[6]  Timestamp
-[7]  C2PA
-[8]  Forensic
-[9]  DID
-[10] Certificate
-[11] Converter
-[12] Document Watermark
-[13] ID Forge
-[14] Help
-[15] Exit
-```
+Launches a numbered interactive menu covering all tools (fingerprint, metadata, watermark, pixel injection, audio watermark, timestamp, C2PA, forensic, DID, certificate, converter, document watermark, ID forge, help). The menu is a wrapper that invokes `cli/index.js` — it is not a `redosan` subcommand.
 
 ### Direct Subcommands
 
-All operations are available as direct CLI commands:
+All operations are available as direct CLI commands (`redosan <command>`):
 
 #### Fingerprint
 
 ```bash
-# All default algorithms
+# All default algorithms (17 cryptographic + 4 perceptual)
 redosan fingerprint image.png
 
 # Specific algorithm
@@ -52,7 +34,7 @@ redosan fingerprint image.png -j
 redosan fingerprint image.png -o output.json
 ```
 
-Available algorithms: `MD5`, `SHA1`, `SHA256`, `SHA384`, `SHA512`, `RIPEMD160`, `BLAKE2b256`, `BLAKE2b512`, `BLAKE2s256`, `SHA3_256`, `SHA3_512`, `SHAKE128_256`, `SHAKE256_512`, `WHIRLPOOL`, `pHash`, `aHash`, `dHash`, `wHash`.
+Selectable algorithms for `-a`: `sha1`, `sha256`, `sha384`, `sha512`, `sha3`, `blake2b`, `blake3`, `md5`, `ripemd160`, `whirlpool`, `all` (default). The `all` output additionally includes SHA-224, SHA-512/224, SHA-512/256, BLAKE2s, SHAKE128/256, SHAKE256/512 and the four perceptual hashes (`pHash`, `aHash`, `dHash`, `wHash`).
 
 #### Metadata
 
@@ -79,7 +61,7 @@ redosan watermark embed -i image.png -s secret.txt -o output.png -a lsb -p passw
 redosan watermark extract -i output.png -o extracted.txt -a lsb -p password
 ```
 
-9 core algorithms: `LSB`, `DCT`, `Zero-bit`, `Fragile`, `Neural SS`, `Multi-bit`, `Patchwork`, `Adaptive`, `Statistical`.
+9 core algorithms: `LSB`, `DCT`, `Neural SS`, `Latent DCT`, `Zero-bit`, `Multi-bit`, `Forensic`, `Fragile`, `Imatag`. Detection supports four perceptual hash modes.
 
 #### Audio Watermark
 
@@ -112,7 +94,7 @@ redosan pixel-injection extract -i output.png -o extracted.txt
 redosan pixel-injection embed -i image.png -s secret.txt -o output.png -a enhanced_lsb -p password
 ```
 
-23 algorithms across 4 categories: Spatial (enhanced_lsb, adaptive_lsb, multi_channel_lsb, random_lsb), Frequency (dct, dwt, dft, hybrid_dct_dwt), Deep Learning (vine, pixel_seal), and Professional (nullguard, shallow_diffuse, diffusion_based, imagewmark, meta_seal, stardustmark, invisimark, elevenlikes, and more).
+23 algorithms across 4 categories: Spatial (enhanced_lsb, adaptive_lsb, multi_channel_lsb, random_lsb), Frequency (dct, dwt, dft, hybrid_dct_dwt), Deep Learning (vine, pixel_seal, nullguard, shallow_diffuse, diffusion_based), and Professional (imagewmark, meta_seal, stardustmark, invisimark, elevenlikes) — plus 5 detection/analysis modes (statistical detection, ML detection, blind decoding, robustness testing, quality metrics); auto-detect tries them all.
 
 #### Timestamp
 
@@ -122,9 +104,6 @@ redosan timestamp create image.png -o proof.ots
 
 # Verify timestamp
 redosan timestamp verify image.png -f proof.ots
-
-# Upgrade partial proof
-redosan upgrade proof.ots -o upgraded.ots
 ```
 
 Uses the OpenTimestamps protocol with Bitcoin blockchain anchoring.
@@ -157,7 +136,7 @@ redosan forensic image.png -j
 redosan forensic image.png -o forensic.json
 ```
 
-Performs Error Level Analysis (ELA), noise inconsistency detection, JPEG structure analysis, and metadata anomaly detection.
+Performs Error Level Analysis (ELA), noise inconsistency detection, JPEG structure analysis, copy-move detection, and metadata anomaly detection.
 
 #### DID Identity
 
@@ -208,7 +187,7 @@ redosan document-watermark embed -i document.txt -s secret.txt -o output.txt -a 
 redosan document-watermark extract -i output.txt -o extracted.txt -p password
 ```
 
-Algorithms: 1=Zero-Width Character (ZWC), 2=Homoglyph, 3=Whitespace, 0=Auto.
+Algorithms: `1`=Zero-Width Character (ZWC), `2`=Homoglyph, `3`=Whitespace, `0`=Auto (default: 1).
 
 #### Converter
 
@@ -225,22 +204,7 @@ redosan converter audio.wav -f mp3 -o audio.mp3
 
 Uses FFmpeg.wasm for audio/video conversion in the browser; Node.js CLI delegates to system FFmpeg.
 
-#### ID Forge
-
-```bash
-# Generate UUID v4
-redosan id-forge --type uuidv4 --count 5
-
-# Generate NanoID
-redosan id-forge --type nanoid --nanoid-len 15 --count 10
-
-# Generate SWHID
-redosan id-forge --type swhid --swhid-file document.txt
-
-# All supported types: uuidv4, uuidv7, ulid, nanoid, swhid
-```
-
-### Upgrade Command
+#### Upgrade Command
 
 ```bash
 # Upgrade an incomplete OpenTimestamps proof
@@ -249,7 +213,7 @@ redosan upgrade proof.ots -o upgraded.ots
 
 This command contacts the OpenTimestamps calendar aggregator to complete a pending timestamp.
 
-### Tools Check
+#### Tools Check
 
 ```bash
 # Check availability of external tools
@@ -258,13 +222,31 @@ redosan tools
 
 Checks for exiftool, sox, ImageMagick, FFmpeg, and other optional dependencies.
 
+#### ID Forge (standalone script)
+
+```bash
+# Generate UUID v4
+node cli/lib/id_forge.js uuidv4 5
+
+# Generate NanoID
+node cli/lib/id_forge.js nanoid 15 --json
+
+# Generate SWHID from a file
+node cli/lib/id_forge.js swhid document.txt
+
+# All supported types: uuidv4, uuidv7, ulid, nanoid, swhid, all
+node cli/lib/id_forge.js all 5
+```
+
+Usage: `node cli/lib/id_forge.js <uuidv4|uuidv7|ulid|swhid|nanoid|all> [count|file] [--json|--csv]`. In the browser, the same generators are available on the [ID Forge page](https://redo-san.github.io/RedoSan-Authenticity/Style/pages/id_forge/).
+
 ### File Validation
 
 All CLI commands pass through a **6-layer file validation** pipeline:
 
 | Layer | Check | Bypass |
 |-------|-------|--------|
-| 1. Extension | Blocks 68 dangerous extensions (.exe, .sh, .py, .elf, etc.) | `--allow-dangerous` |
+| 1. Extension | Blocks 60+ dangerous extensions (.exe, .sh, .py, .elf, etc.) | `--allow-dangerous` |
 | 2. Magic Bytes | Validates PNG (89 50 4E 47) and JPEG (FF D8 FF) headers | `--allow-dangerous` |
 | 3. Content Scan | Detects `<script>`, `onerror=`, `javascript:` in file content | `--allow-dangerous` |
 | 4. Document Threats | Scans PDF for embedded JS, OpenAction, oversized files (10MB limit) | `--allow-dangerous` |
@@ -279,7 +261,7 @@ The simplified mode provides a guided **10-step pipeline**:
 
 ### Step 1: Upload
 - Drag-and-drop or click to select an image
-- Smart validation: 68 dangerous extensions blocked, magic bytes verified
+- Smart validation: 60+ dangerous extensions blocked, magic bytes verified
 - Visual feedback (green border on valid, red on invalid)
 
 ### Step 2: AI Question
@@ -321,29 +303,33 @@ The simplified mode provides a guided **10-step pipeline**:
 - View and download the final signed image
 - Download PDF certificate with full provenance chain
 - Click result image to open in **lightbox** overlay
-- **Clear data** button (🗑️) resets all state with confirmation dialog
+- **Clear data** button resets all state with confirmation dialog
 
 ---
 
 ## 3. Professional Browser Mode
 
-The professional mode provides per-algorithm control in separate sections. Access each tool via the sidebar or directly via its MPA page:
+The professional mode provides per-algorithm control in separate sections. Access each tool via the sidebar or directly via its MPA page (23 standalone pages):
 
 | Tool | MPA URL | Features |
 |------|---------|----------|
 | **Image Watermark** | `/Style/pages/watermark/` | 9 algorithms, embed/extract, password, message |
 | **Audio Watermark** | `/Style/pages/audio-watermark/` | 8 algorithms, WAV files, embed/extract, capacity estimation |
 | **Document Watermark** | `/Style/pages/document-watermark/` | 5 techniques, DOCX/PDF/TXT, embed/extract |
-| **Fingerprinting** | `/Style/pages/fingerprint/` | 21 algorithms, download in 7 formats |
+| **Fingerprinting** | `/Style/pages/fingerprint/` | 21 algorithms (17 crypto + 4 perceptual), download in 7 formats |
 | **Pixel Injection** | `/Style/pages/pixel-injection/` | 23 algorithms, robustness testing, quality metrics |
 | **C2PA** | `/Style/pages/c2pa/` | Sign/read/verify, JPEG + PNG, social/music links |
 | **Metadata** | `/Style/pages/metadata/` | EXIF/XMP/IPTC viewer, GPS coordinates |
 | **Timestamps** | `/Style/pages/timestamp/` | Create/verify/upgrade OpenTimestamps proofs |
-| **Forensic** | `/Style/pages/forensic/` | ELA, noise heatmap, difference detection, download report |
+| **Forensic** | `/Style/pages/forensic/` | ELA, noise heatmap, difference detection, copy-move, download report |
 | **DID** | `/Style/pages/did/` | Generate Ed25519/P-256/RSA keypairs, sign, verify |
 | **Certificate** | `/Style/pages/certificate/` | PDF/DOCX/EPUB passport with QR code |
 | **Converter** | `/Style/pages/converter/` | FFmpeg.wasm conversion between all formats |
 | **ID Forge** | `/Style/pages/id_forge/` | UUIDv4/v7, ULID, NanoID, SWHID generators |
+| **Removal Tools** | `/Style/pages/removal-tools/` | Strip watermarks, fingerprints, metadata, EXIF, thumbnails, GPS |
+| **Face Biometric** | `/Style/pages/face-biometric/` | Face registration/verification, WebAuthn vault ([[Face Biometric]]) |
+| **Iris Biometric** | `/Style/pages/iris-biometric/` | Iris capture, quality, liveness, template protection ([[Iris Biometric]]) |
+| **Voice Biometric** | `/Style/pages/voice-biometric/` | Voice recorder, VAD, ECAPA/WavLM embeddings ([[Voice Biometric]]) |
 | **Assistant** | Built into sidebar | Raido bilingual chatbot, 80+ intent patterns |
 | **Search** | Sidebar | Site-wide search across all tools and documentation |
 
@@ -367,6 +353,7 @@ The browser interface supports **8 languages** via a language toggle:
 All UI text, validation messages, and the Digital Passport PDF are localized. Scientific names in algorithm selectors remain in English regardless of language setting.
 
 Translation data is in `Style/lang/`:
+
 - `i18n-data.js` — aggregation file
 - `i18n-data-{ar,de,en,es,fr,ja,ko,zh}.js` — per-language data
 
@@ -402,5 +389,16 @@ Each tool is available as a standalone page at `Style/pages/{name}/index.html`. 
 - **AJAX navigation**: Clicking internal links fetches the target page via AJAX, preserving the audio player, sidebar state, and all JS state
 - **popstate support**: Back/forward browser buttons work correctly with cached page states
 - **Content caching**: Pages are cached in `sessionStorage` for instant revisit
+- **Full-page redirect**: Removal tools always navigate as a full page (content policy)
 
 The SPA entry point (`index.html`) remains fully functional with hash-based routing for users who prefer the single-page experience.
+
+---
+
+## Related
+
+- [[Home]]
+- [[Installation]]
+- [[Architecture]]
+- [[API Reference]]
+- [[FAQ]]

@@ -12,7 +12,7 @@ This document describes the internal architecture of RedoSan Authenticity, cover
 │  ┌──────────────┐  ┌────────────────┐  ┌────────────────────────┐  │
 │  │ CLI (Node.js) │  │ Simplified     │  │ Professional Mode      │  │
 │  │ Commander.js  │  │ Mode (Browser) │  │ (Browser SPA + MPA)   │  │
-│  │ 12 commands   │  │ 10-step wizard │  │ 21 standalone pages   │  │
+│  │ 14 commands   │  │ 10-step wizard │  │ 23 standalone pages   │  │
 │  └──────┬───────┘  └───────┬────────┘  └───────┬───────────────┘  │
 └─────────┼──────────────────┼──────────────────┼──────────────────┘
           │                  │                  │
@@ -31,6 +31,10 @@ This document describes the internal architecture of RedoSan Authenticity, cover
 │  │Certificat│ │ Converter│ │ ID Forge│                           │
 │  │ PDF/DOCX │ │FFmpeg.wasm│ │ ID Gen  │                           │
 │  └──────────┘ └──────────┘ └─────────┘                           │
+│  ┌──────────┐ ┌──────────┐ ┌─────────┐ ┌───────────┐             │
+│  │Face Bio  │ │ Iris Bio │ │Voice Bio│ │ Removal   │             │
+│  │WebAuthn  │ │ Quality  │ │VAD/ECAPA│ │ Tools     │             │
+│  └──────────┘ └──────────┘ └─────────┘ └───────────┘             │
 └──────────────────────────────────────────────────────────────────┘
           │
 ┌─────────▼────────────────────────────────────────────────────────┐
@@ -215,7 +219,7 @@ The `popstate` event listener restores UI state:
 | `{ page: 'watermark' }` | Show watermark tool |
 | `{ page: 'fingerprint' }` | Show fingerprint tool |
 | `{ page: 'about' }` | Show about page |
-| ... 21 page IDs total | |
+| ... 23+ page IDs total | |
 
 SEO is handled via `PAGE_TITLES` and `PAGE_DESCS` maps in `navigation.js`. On every `showPage()` call, `document.title` and the `<meta name="description">` tag are updated.
 
@@ -238,7 +242,7 @@ The MPA router (`mpa-router.js`) enables seamless navigation:
 
 ## CLI Architecture
 
-The CLI uses **Commander.js** v14 for command parsing with 14+ subcommands:
+The CLI uses **Commander.js** v14 for command parsing with 14 subcommands:
 
 ```
 cli/index.js
@@ -270,11 +274,11 @@ cli/index.js
 ├── program.command('document-watermark')
 │   ├── embed/extract
 ├── program.command('converter')
-├── program.command('id-forge')
 ├── program.command('upgrade')
-├── program.command('tools')
-└── program.command('menu')
+└── program.command('tools')
 ```
+
+Two helpers live outside Commander: `cli/menu.js` (interactive numbered menu that shells out to `index.js`) and `cli/lib/id_forge.js` (standalone ID generator: `node cli/lib/id_forge.js <type> [count|file]`).
 
 Each command handler:
 1. Validates the input file through the 6-layer validation pipeline
@@ -323,13 +327,14 @@ Security is implemented at multiple layers:
 
 | Layer | Mechanism | Scope |
 |-------|-----------|-------|
-| **Service Worker** | Extension blocklist (68+), JS/CSS/YML/HTML/JSON whitelists, URL encoding detection, logo hotlink protection | Browser |
+| **Service Worker** | Extension blocklist (60+), JS/CSS/YML/HTML/JSON/CDN whitelists, URL encoding detection, logo hotlink protection | Browser |
 | **Domain Self-Check** | IIFE regex check on `window.location` | All browser JS files |
 | **File Validation** | 6-layer pipeline (extension, magic bytes, content scan, document threats, structure, pooled buffer) | CLI + Browser |
 | **XSS Prevention** | `escHtml()` for text, `sanitizeHtml()` for HTML content, tag whitelist | Browser |
 | **Prototype Pollution** | Filtering in `getAdvancedOptions()`, case-insensitive key blocking | Pixel Injection |
 | **Bot Detection** | `checkAutomation()`, `showBotOverlay()` for headless browsers | Browser |
 | **VPN Detection** | `detectWebRTCIPs()`, `startAsyncVPNDetection()` | Browser |
+| **Biometric Privacy** | Face/voice/iris templates stored encrypted on-device (WebAuthn PRF vault for face); never uploaded | Biometrics |
 
 See the [[Security]] page for detailed documentation.
 
@@ -343,9 +348,16 @@ Browser JS (Style/) ←── Shared by SPA + MPA pages
     ├── Algorithm modules (Watermark/, Pixel_Injection/, etc.)
     │   └── Shared between Browser UI + CLI (via vm polyfills)
     │
+    ├── Biometrics (Face_Biometric/, Iris_Biometric/, Voice_Biometric/)
+    │   └── On-device engines (browser-only, WASM/ONNX models from CDN)
+    │
+    ├── Removal_Tools/ — metadata/watermark/fingerprint stripping
+    │
     ├── CLI (cli/)
-    │   ├── index.js — Commander.js entry
+    │   ├── index.js — Commander.js entry (14 commands)
+    │   ├── menu.js — interactive menu wrapper
     │   ├── utils.js — Polyfills + file I/O
+    │   ├── lib/id_forge.js — standalone ID generator
     │   └── commands/ — 12 command handlers
     │
     └── Service Worker (sw.js)
