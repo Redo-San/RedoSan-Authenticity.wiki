@@ -2,7 +2,7 @@
 
 This guide covers setting up RedoSan Authenticity for CLI usage, browser development, and GitHub Pages deployment.
 
-> **npm status (v2.1.0)**: `redosan-authenticity-cli@2.0.1` is published on npm (`latest`). The 2.1.0 package is staged through OIDC trusted publishing and appears after a maintainer approves it with `npm stage approve <stage-id>` (2FA). `npm install -g redosan-authenticity-cli` installs 2.0.1 until then.
+> **npm status (v2.1.0)**: `redosan-authenticity-cli@2.1.0` is published on npm and carries the `latest` tag. It was staged through OIDC trusted publishing, then approved by the maintainer with 2FA, so `npm install -g redosan-authenticity-cli` installs 2.1.0.
 
 ---
 
@@ -196,7 +196,7 @@ The repository includes **83 GitHub Actions workflows** covering CI, security, q
 | **Maintenance** | `broken-links.yml`, `todo-issues.yml`, `stale.yml`, `translate.yml`, `spell-check.yml`, `cspell-check.yml`, `markdownlint.yml`, `depcheck.yml`, `size-limit.yml`, `madge-check.yml` |
 | **PR Management** | `pr-title-lint.yml`, `auto-assign.yml`, `pr-size-label.yml`, `labeler.yml`, `branch-name-lint.yml`, `pr-body-check.yml`, `issue-labeler.yml` |
 | **AI Review** | `code-review-openrouter.yml`, `gemini-analysis.yml`, `codebase-audit.yml`, `ollama-analysis.yml`, `semgrep.yml` |
-| **Release / npm** | `release.yml` (draft + git-cliff changelog + SBOM), `staged.yml` (OIDC staged npm publish), `milestone.yml` |
+| **Release / npm** | `release.yml` (draft + git-cliff changelog + SBOM), `publish-npm.yml` (OIDC staged npm publish), `milestone.yml` |
 | **Community** | `welcome.yml`, `a11y-fix.yml`, `console-log-detector.yml` |
 
 Dependabot is configured for weekly npm and GitHub Actions dependency updates.

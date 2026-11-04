@@ -120,7 +120,7 @@ The simplified mode provides a guided **10-step wizard** that automates the enti
 - **Domain origin self-check**: Every browser JS file wraps its code in an IIFE that verifies `window.location` matches `redo-san.github.io`, `localhost`, or `127.0.0.1`. On untrusted domains, the code silently refuses to execute.
 - **Service Worker as security layer**: The SW blocks 61 dangerous extensions, enforces JS/CSS/HTML/YML/JSON/CDN whitelists, detects embedded URLs at 3 encoding levels, and protects logo files from hotlinking. See [[Security]].
 - **8-language internationalization**: Full UI translation in Arabic, German, English, Spanish, French, Japanese, Korean, and Chinese, with RTL support.
-- **Staged npm publishing**: The CLI package (`redosan-authenticity-cli`) is prepared for npm with a staged-publish workflow (OIDC staging + human 2FA approval) — dual-use policy compliance requires staging, not direct publish.
+- **Staged npm publishing**: The CLI package (`redosan-authenticity-cli@2.1.0`) is live on npm after clearing a staged-publish workflow (OIDC staging + human 2FA approval) — dual-use policy compliance requires staging, not direct publish.
 
 ---
 

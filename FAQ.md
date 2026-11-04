@@ -33,7 +33,7 @@ redosan --help
 Without `npm link`, run it directly with `node cli/index.js <command>`. Requirements: **Node.js >= 22.14.0**. See [[Installation]] for the full setup guide (tests, dev server, troubleshooting).
 
 ### Is the CLI published on npm?
-Yes. `redosan-authenticity-cli@2.0.1` is published on npm (`latest`). The 2.1.0 package is staged through OIDC trusted publishing and goes live after a maintainer approves it with `npm stage approve <stage-id>` (2FA) — until then `npm install -g redosan-authenticity-cli` installs 2.0.1. You can always install from source as described above.
+Yes. `redosan-authenticity-cli@2.1.0` is published on npm (`latest`), staged through OIDC trusted publishing and approved by the maintainer with 2FA — `npm install -g redosan-authenticity-cli` installs 2.1.0. You can always install from source as described above.
 
 ### What's new in v2.1.0?
 - **Browser extension** — Manifest V3 inspector for Chrome/Edge and Firefox (local fingerprints + C2PA presence check, no network calls)
