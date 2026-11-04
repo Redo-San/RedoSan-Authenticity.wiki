@@ -14,7 +14,7 @@ Journalists verifying photo authenticity, artists proving ownership of digital a
 Yes, it is open-source under the **GPL-2.0-or-later** license (`package.json`). You can use it, modify it, and distribute it freely, provided you comply with the license terms.
 
 ### Is it production-ready?
-The project is stable. All **6,200+ tests** pass across **107 unit test files + 59 E2E suites** (Node 22 + 24), **77 CI/CD workflows** enforce code quality, 30+ historical CodeQL alerts are resolved, and all core algorithms are functionally complete. The tool is actively maintained (v2.0.0 released 2026-10-07).
+The project is stable. All **6,200+ tests** pass across **108 unit test files + 59 E2E suites** (Node 22 + 24), **83 CI/CD workflows** enforce code quality, 30+ historical CodeQL alerts are resolved, and all core algorithms are functionally complete. The tool is actively maintained (v2.1.0 released 2026-11-03).
 
 ### Does it work offline?
 The browser version requires an internet connection for the initial page load (CDN libraries: jsPDF, docx, QRious, JSZip, LameJS, FFmpeg.wasm, and for the biometric tools the ONNX runtimes / model files). Local `vendor/` copies load first, with CDN as fallback. After that, all processing is local. The CLI version works fully offline once dependencies are installed.
@@ -33,13 +33,14 @@ redosan --help
 Without `npm link`, run it directly with `node cli/index.js <command>`. Requirements: **Node.js >= 22.14.0**. See [[Installation]] for the full setup guide (tests, dev server, troubleshooting).
 
 ### Is the CLI published on npm?
-Not yet. The package is prepared as `redosan-authenticity-cli` (v2.0.0, bin wiring and staged-publish workflow in place) but `npm view redosan-authenticity-cli` returns 404 — publication is staged behind OIDC/trusted-publishing approval. Install from source as described above until it is published.
+Yes. `redosan-authenticity-cli@2.0.1` is published on npm (`latest`). The 2.1.0 package is staged through OIDC trusted publishing and goes live after a maintainer approves it with `npm stage approve <stage-id>` (2FA) — until then `npm install -g redosan-authenticity-cli` installs 2.0.1. You can always install from source as described above.
 
-### What's new in v2.0.0?
-- **npm-ready CLI** — package fully prepared for publication (bin wiring, staged-publish workflow with tag/version verification)
-- **Security hardening** — CLI tool names no longer pass through a shell (command-injection fix), perceptual hashes wired into the fingerprint CLI, patched `katex`/`smol-toml`/MCP SDK overrides, two-tier npm-audit policy
-- **Contribution readiness** — full GPL-2.0 text, Code of Conduct, issue templates, 12 curated `good first issue` tasks
-- **Quality** — 107 unit test files + 59 E2E suites (6,200+ tests), 77 CI workflows, knip/depcheck policy alignment, two-phase release workflow with changelog + SBOM
+### What's new in v2.1.0?
+- **Browser extension** — Manifest V3 inspector for Chrome/Edge and Firefox (local fingerprints + C2PA presence check, no network calls)
+- **Off-store distribution** — extension release assets (`ext-v*`: Chrome zip, Firefox XPI, sources zip) and an unsigned Windows installer; no store submission
+- **Desktop (Tauri)** — offline vendored assets, CSP fixes, in-app download manager, `desktop-v*` release pipeline
+- **Security and fixes** — patched `glob`/`qs`/`hono`/`markdown-it`/`toml`/`ip-address`, Keccak padding fix, C2PA PNG `caBX` chunk
+- **Release automation** — npm OIDC trusted publishing, GHCR images with deployment records, draft-publish hardening
 
 Earlier: v1.9 added Voice Biometric, v1.8 added Iris Biometric i18n and quality gates, v1.7.1 hardened Face Biometric (WebAuthn PRF vault, liveness, ArcFace ONNX). See [[Changelog]] for the complete release history.
 

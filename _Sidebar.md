@@ -1,10 +1,11 @@
-**RedoSan Authenticity v2.0.0**
+**RedoSan Authenticity v2.1.0**
 
 - [[Home]]
 - [[Installation]]
 - [[Usage Guide]]
 - [[Architecture]]
 - [[Changelog]]
+- [[Browser Extension]]
 - [[Face Biometric]]
 - [[Iris Biometric]]
 - [[Voice Biometric]]

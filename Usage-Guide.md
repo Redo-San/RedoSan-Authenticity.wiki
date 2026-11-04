@@ -335,6 +335,29 @@ The professional mode provides per-algorithm control in separate sections. Acces
 
 ---
 
+## 4. Browser Extension
+
+The optional **RedoSan Authenticity Inspector** answers "what is this image?"
+without leaving the page:
+
+1. Right-click an image and choose **Inspect with RedoSan**. The report panel opens
+   in the page's shadow DOM and never leaves the tab.
+2. Or open the toolbar popup and drop, paste, or choose a file.
+3. The report lists 21 cryptographic digests (SHA-1/2/3, MD, BLAKE, RIPEMD,
+   Whirlpool), the four perceptual hashes (pHash, aHash, dHash, wHash), and whether a
+   C2PA manifest is present (PNG `caBX`, JPEG APP11, WebP `C2PA`).
+4. Copy the report as JSON from the popup.
+5. The options page sets the UI language (English/Arabic) and which hashes are
+   computed; disabled hashes are skipped entirely, so a report can be as small as
+   "one digest + C2PA".
+
+The extension asks for `activeTab` only, injects nothing on page load, and makes no
+network calls. It reuses the site's own `Fingerprint/hashing.js` and
+`Fingerprint/hashing_perceptual.js`, so digests match the CLI and the web app.
+Install steps live in [[Installation]]; details and limits in [[Browser Extension]].
+
+---
+
 ## Internationalization
 
 The browser interface supports **8 languages** via a language toggle:
@@ -401,4 +424,5 @@ The SPA entry point (`index.html`) remains fully functional with hash-based rout
 - [[Installation]]
 - [[Architecture]]
 - [[API Reference]]
+- [[Browser Extension]]
 - [[FAQ]]

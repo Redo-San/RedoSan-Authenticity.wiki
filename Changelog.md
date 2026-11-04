@@ -4,6 +4,18 @@ Release history of RedoSan Authenticity. Full release notes and assets are publi
 
 ---
 
+## v2.1.0 — 2026-11-03
+
+The browser-extension and desktop-distribution release.
+
+- **Browser extension** — Manifest V3 inspector for Chrome/Edge and Firefox built on the shared fingerprint code: right-click an image for SHA-2/SHA-3/BLAKE hashes, perceptual hashes and a C2PA presence check, with no network call; context-menu panel, popup and options page included
+- **Off-store distribution** — release packaging for the extension (`ext-v*` assets: Chrome zip, Firefox XPI, sources zip) plus an unsigned Windows installer that installs both builds and opens the browser extension pages; no store submission
+- **Desktop (Tauri)** — offline vendored runtime assets, CSP fixes for blob workers and inline handlers, an in-app download manager with opener link handling, and a `tauri-release.yml` pipeline for `desktop-v*` tags
+- **Security and fixes** — patched `glob`, `qs`, `hono`, `markdown-it`, `toml` and `ip-address` advisories; corrected Keccak padding/round constants; C2PA PNG manifests now use the `caBX` chunk
+- **Release automation** — npm trusted publishing through OIDC, GHCR site/CLI images with deployment records, draft-publish hardening, and the 2.1.0 version alignment across manifests
+
+---
+
 ## v2.0.0 — 2026-10-07
 
 The npm-readiness and hardening release.

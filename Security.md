@@ -69,7 +69,7 @@ The 4 root stylesheets (`Style/style.css`, `Style/rtl.css`, `Style/responsive.cs
 
 ### 1.5 YAML Whitelist (64 Files)
 
-All GitHub workflow files and configuration files are whitelisted individually (64 entries; the repository runs 77 workflows in `.github/workflows/` — related YML files such as Dependabot config are also covered).
+All GitHub workflow files and configuration files are whitelisted individually (64 YML entries, 59 of them workflow paths, while the repository runs 83 workflows in `.github/workflows/`; the list is defense-in-depth for same-origin fetches and does not need to mirror every workflow file).
 
 ### 1.6 JSON Whitelist (18 Files)
 
@@ -351,9 +351,9 @@ Face, voice, and iris biometrics process everything in the browser:
 
 | Metric | Status |
 |--------|--------|
-| **Unit tests** | 107 test files, 6,200+ assertions passing (Node 22 + 24 matrix) |
+| **Unit tests** | 108 test files, 6,200+ assertions passing (Node 22 + 24 matrix) |
 | **E2E tests** | 59 Playwright suites |
-| **CI/CD workflows** | 77 workflows in `.github/workflows/` |
+| **CI/CD workflows** | 83 workflows in `.github/workflows/` |
 | **Security scanning** | CodeQL, Gitleaks/secret scanning, Semgrep, Trufflehog, Scorecards, zizmor run as dedicated workflows; 30+ historical CodeQL alerts resolved |
 | **Local gates** | Husky pre-commit (`git diff --check`, large-file guard, secret scan, lint-staged) and pre-push (commitlint, actionlint) |
 | **Linting suppression** | `// codeql[js/rule-id]` format for intentional code patterns |

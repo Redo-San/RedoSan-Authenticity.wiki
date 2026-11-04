@@ -2,7 +2,7 @@
 
 This guide covers setting up RedoSan Authenticity for CLI usage, browser development, and GitHub Pages deployment.
 
-> **npm status (v2.0.0)**: the package `redosan-authenticity-cli` is fully prepared for npm (bin wiring, staged-publish workflow with OIDC + 2FA approval) but is **not yet published**. Until the first publish, install from source as described below.
+> **npm status (v2.1.0)**: `redosan-authenticity-cli@2.0.1` is published on npm (`latest`). The 2.1.0 package is staged through OIDC trusted publishing and appears after a maintainer approves it with `npm stage approve <stage-id>` (2FA). `npm install -g redosan-authenticity-cli` installs 2.0.1 until then.
 
 ---
 
@@ -119,9 +119,31 @@ Then open `http://localhost:8080` in your browser. The Service Worker will regis
 
 ---
 
+## Browser Extension
+
+The **RedoSan Authenticity Inspector** (v0.1.0) is an optional companion extension
+distributed off-store as GitHub Release assets on the
+[`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0):
+
+| Asset | Use |
+| --- | --- |
+| `RedoSan-Inspector-Setup-0.1.0.exe` | Per-user Windows installer for both builds, no elevation prompt |
+| `redosan-authenticity-inspector-0.1.0-chrome.zip` | Unzip, then **Load unpacked** in Chrome or Edge |
+| `redosan-authenticity-inspector-0.1.0-firefox.zip` | Firefox build; rename to `.xpi` for AMO unlisted signing |
+| `redosan-authenticity-inspector-0.1.0-sources.zip` | Source archive for AMO review or a reproducible rebuild |
+| `SHA256SUMS.txt` | Checksums; verify with `sha256sum -c SHA256SUMS.txt` |
+
+Chrome and Edge load the unpacked build directly. Release Firefox refuses
+permanently installed unsigned add-ons, so either use **Load Temporary Add-on**
+in `about:debugging` or run the free AMO *unlisted* signing round described in
+[[Browser Extension]]. The installer is not code-signed, so SmartScreen can warn
+on first run; verify the hash before choosing **Run anyway**.
+
+---
+
 ## Running Tests
 
-The project uses Node.js built-in `node:test` (zero external test dependencies) plus Playwright for E2E. The full suite includes **107 unit test files + 59 E2E suites** with **6,200+ tests**:
+The project uses Node.js built-in `node:test` (zero external test dependencies) plus Playwright for E2E. The full suite includes **108 unit test files + 59 E2E suites** with **6,200+ tests**:
 
 ```bash
 # Run all tests (sequential, 2-minute timeout per test suite)
@@ -245,4 +267,5 @@ npx kill-port 8080
 - [[Usage Guide]]
 - [[Architecture]]
 - [[API Reference]]
+- [[Browser Extension]]
 - [[FAQ]]

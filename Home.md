@@ -10,17 +10,28 @@ RedoSan Authenticity is an all-in-one authenticity verification suite designed f
 
 The project evolved from a Python proof-of-concept into a production-grade JavaScript application with a dual-interface design: a **Simplified Mode** (10-step wizard) for one-click pipeline execution and a **Professional Mode** with per-algorithm control. The browser uses an **MPA (Multi-Page Application)** architecture where each tool has its own standalone page at `Style/pages/{name}/index.html`, allowing direct linking and deep navigation while the AJAX router keeps audio playback and sidebar state intact.
 
-The suite includes **20+ tools**, **6,200+ passing tests** across **107 unit test files + 59 E2E suites**, **77 CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
+The suite includes **20+ tools**, **6,200+ passing tests** across **108 unit test files + 59 E2E suites**, **83 CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
 
 ---
 
-## What's New in v2.0.0
+## What's New in v2.1.0
+
+- **Browser extension** — Manifest V3 inspector for Chrome/Edge and Firefox built on the shared fingerprint code: right-click an image for SHA-2/SHA-3/BLAKE hashes, perceptual hashes and a C2PA presence check, with no network call; context-menu panel, popup and options page included ([[Browser Extension]])
+- **Off-store distribution** — release packaging for the extension (`ext-v*` assets: Chrome zip, Firefox ZIP/XPI, sources zip) plus an unsigned Windows installer that installs both builds and opens the browser extension pages; no store submission
+- **Desktop (Tauri)** — offline vendored runtime assets, CSP fixes for blob workers and inline handlers, an in-app download manager with opener link handling, and a `tauri-release.yml` pipeline for `desktop-v*` tags
+- **Security and fixes** — patched `glob`, `qs`, `hono`, `markdown-it`, `toml` and `ip-address` advisories; corrected Keccak padding/round constants; C2PA PNG manifests now use the `caBX` chunk
+- **Release automation** — npm trusted publishing through OIDC, GHCR site/CLI images with deployment records, draft-publish hardening, and the 2.1.0 version alignment across manifests
+
+<details>
+<summary><b>v2.0.0</b> — npm-ready CLI, Security Hardening, Contribution Readiness</summary>
 
 - **npm-ready CLI** — package fully prepared for npm publication (bin wiring, metadata, staged-publish workflow with tag/version verification), version aligned to 2.0.0
 - **Security hardening** — CLI tool names no longer pass through a shell (command-injection fix), perceptual hashes wired into the fingerprint CLI, patched dependencies, Scorecard advisories cleared, two-tier npm-audit policy
 - **Contribution readiness** — full GPL-2.0 text, Code of Conduct, issue templates, discovery labels, 12 curated `good first issue` tasks; listed on up-for-grabs.net, CodeTriage, and goodfirstissue.org
 - **Community** — first external contributions merged, fork-safe PR bots, issue-hygiene automation
 - **Quality** — 107 unit test files + 59 E2E suites (6,200+ tests), 77 CI workflows, knip/depcheck ignore-policy alignment, two-phase release workflow with changelog + SBOM
+
+</details>
 
 <details>
 <summary><b>v1.9</b> — Voice Biometric, README Automation</summary>
@@ -70,6 +81,7 @@ See [[Changelog]] for the full release history.
 | **Decentralized ID (DID)** | ✓ | ✓ | DID:key generation (Ed25519, P-256, RSA), Base58 encoding, signing & verification |
 | **Digital Passport** | ✓ | ✓ | PDF/DOCX/EPUB certificate with QR code, fingerprint/watermark/C2PA evidence, user info |
 | **File Converter** | ✓ | ✓ | FFmpeg.wasm-based conversion between image/audio/video formats |
+| **Browser Extension** | ✓ | — | Chrome/Edge (MV3) and Firefox (MV2) inspector: local cryptographic + perceptual hashes and a C2PA presence check, no network calls ([[Browser Extension]]) |
 | **Face Biometric** | ✓ | — | Register & verify face descriptors with WebAuthn PRF vault, anti-spoof + liveness, ArcFace ONNX ([[Face Biometric]]) |
 | **Iris Biometric** | ✓ | — | In-browser iris capture with quality assessment, liveness/anti-spoof, encrypted templates ([[Iris Biometric]]) |
 | **Voice Biometric** | ✓ | — | 3-minute recorder with VAD, ECAPA/WavLM embeddings, anti-spoof, C2PA audio provenance ([[Voice Biometric]]) |
@@ -125,7 +137,7 @@ RedoSan-Authenticity/
 │   ├── utils.js                  # Polyfills, file I/O, text extraction, PDF/DOCX helpers
 │   ├── commands/                 # CLI command handlers (12 modules)
 │   ├── lib/id_forge.js           # ID generation (uuidv4/v7, ulid, nanoid, swhid)
-│   └── tests/                    # 107 unit test files + 59 E2E suites (6,200+ tests)
+│   └── tests/                    # 108 unit test files + 59 E2E suites (6,200+ tests)
 ├── Watermark/                    # 9 image watermark algorithms + perceptual detection
 ├── Audio_Watermark/              # 8 audio watermark algorithms (WAV)
 ├── Pixel_Injection/              # 23 pixel algorithms (4 categories)
@@ -152,7 +164,7 @@ RedoSan-Authenticity/
 │   └── pages/                    # 23 standalone MPA pages
 │       └── {name}/index.html     # One per tool + home/about/contact/privacy/search/social
 ├── vendor/                       # pdf-lib, jspdf, jszip, qrious, opentimestamps
-├── .github/workflows/            # 77 CI/CD workflows
+├── .github/workflows/            # 83 CI/CD workflows
 ├── sw.js                         # Service Worker (threat blocking, whitelists)
 ├── 404.html                      # Threat-detection themed 404
 └── index.html                    # SPA entry point (hash routing, 20+ sections)
