@@ -90,6 +90,8 @@ fixed add-on ID, `inspector@redo-san.github.io`, which that route requires).
 
 ## Release assets
 
+All five files below are attached to the [`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0).
+
 | Asset                                              | Contents                                                |
 | -------------------------------------------------- | ------------------------------------------------------- |
 | `redosan-authenticity-inspector-0.1.0-chrome.zip`  | MV3 build for Chrome and Edge                           |
