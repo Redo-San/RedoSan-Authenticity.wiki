@@ -123,7 +123,10 @@ Then open `http://localhost:8080` in your browser. The Service Worker will regis
 
 The **RedoSan Authenticity Inspector** (v0.1.0) is an optional companion extension
 distributed off-store as GitHub Release assets on the
-[`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0):
+[`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0),
+and mirrored byte for byte in the
+[`v2.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.0)
+so the main release also carries the full extension set:
 
 | Asset | Use |
 | --- | --- |
@@ -183,7 +186,7 @@ Test output uses TAP format. CI runs tests on **Node.js 22 and 24** (required ch
 
 ## CI/CD Pipeline
 
-The repository includes **77 GitHub Actions workflows** covering CI, security, quality, maintenance, and community management:
+The repository includes **83 GitHub Actions workflows** covering CI, security, quality, maintenance, and community management:
 
 | Category | Workflows (selected) |
 |----------|-----------|

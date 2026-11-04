@@ -90,7 +90,7 @@ fixed add-on ID, `inspector@redo-san.github.io`, which that route requires).
 
 ## Release assets
 
-All five files below are attached to the [`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0).
+All five files below are attached to the [`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0) and mirrored, byte for byte, on [`v2.1.0`](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.0).
 
 | Asset                                              | Contents                                                |
 | -------------------------------------------------- | ------------------------------------------------------- |
