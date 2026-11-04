@@ -13,7 +13,7 @@ Options:
   -h, --help                                 display help for command
 ```
 
-> The package is published as `redosan-authenticity-cli` (v2.1.0 on npm `latest`, staged through OIDC trusted publishing and approved by the maintainer with 2FA). Note: `redosan --version` currently prints `1.0.0` (hardcoded in `cli/index.js:16`) while `package.json` is `2.1.0`.
+> The package is published as `redosan-authenticity-cli` (v2.1.1 on npm `latest`, staged through OIDC trusted publishing and approved by the maintainer with 2FA). `redosan --version` reads `package.json` at runtime, so the CLI and the package always report the same version.
 
 There is **no `redosan menu` and no `redosan id-forge` subcommand**: use `node cli/menu.js` for the interactive menu and `node cli/lib/id_forge.js <type> [count|file] [--json|--csv]` for ID generation.
 

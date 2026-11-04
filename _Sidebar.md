@@ -1,4 +1,4 @@
-**RedoSan Authenticity v2.1.0**
+**RedoSan Authenticity v2.1.1**
 
 - [[Home]]
 - [[Installation]]

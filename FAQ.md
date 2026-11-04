@@ -14,7 +14,7 @@ Journalists verifying photo authenticity, artists proving ownership of digital a
 Yes, it is open-source under the **GPL-2.0-or-later** license (`package.json`). You can use it, modify it, and distribute it freely, provided you comply with the license terms.
 
 ### Is it production-ready?
-The project is stable. All **6,200+ tests** pass across **108 unit test files + 59 E2E suites** (Node 22 + 24), **83 CI/CD workflows** enforce code quality, 30+ historical CodeQL alerts are resolved, and all core algorithms are functionally complete. The tool is actively maintained (v2.1.0 released 2026-11-03).
+The project is stable. All **6,200+ tests** pass across **110 unit test files + 59 E2E suites** (Node 22 + 24), **83 CI/CD workflows** enforce code quality, 30+ historical CodeQL alerts are resolved, and all core algorithms are functionally complete. The tool is actively maintained (v2.1.1 released 2026-11-04).
 
 ### Does it work offline?
 The browser version requires an internet connection for the initial page load (CDN libraries: jsPDF, docx, QRious, JSZip, LameJS, FFmpeg.wasm, and for the biometric tools the ONNX runtimes / model files). Local `vendor/` copies load first, with CDN as fallback. After that, all processing is local. The CLI version works fully offline once dependencies are installed.
@@ -33,16 +33,15 @@ redosan --help
 Without `npm link`, run it directly with `node cli/index.js <command>`. Requirements: **Node.js >= 22.14.0**. See [[Installation]] for the full setup guide (tests, dev server, troubleshooting).
 
 ### Is the CLI published on npm?
-Yes. `redosan-authenticity-cli@2.1.0` is published on npm (`latest`), staged through OIDC trusted publishing and approved by the maintainer with 2FA — `npm install -g redosan-authenticity-cli` installs 2.1.0. You can always install from source as described above.
+Yes. `redosan-authenticity-cli@2.1.1` is published on npm (`latest`), staged through OIDC trusted publishing and approved by the maintainer with 2FA — `npm install -g redosan-authenticity-cli` installs 2.1.1. You can always install from source as described above.
 
-### What's new in v2.1.0?
-- **Browser extension** — Manifest V3 inspector for Chrome/Edge and Firefox (local fingerprints + C2PA presence check, no network calls)
-- **Off-store distribution** — extension release assets (`ext-v*`: Chrome zip, Firefox XPI, sources zip) and an unsigned Windows installer; no store submission
-- **Desktop (Tauri)** — offline vendored assets, CSP fixes, in-app download manager, `desktop-v*` release pipeline
-- **Security and fixes** — patched `glob`/`qs`/`hono`/`markdown-it`/`toml`/`ip-address`, Keccak padding fix, C2PA PNG `caBX` chunk
-- **Release automation** — npm OIDC trusted publishing, GHCR images with deployment records, draft-publish hardening
+### What's new in v2.1.1?
+- **CLI version** — `redosan --version` reads `package.json` at runtime instead of printing a hardcoded `1.0.0`, with a regression test that fails on drift
+- **Release guards** — `npm run check` and `prepack` verify the five manifests, the CLI output, the README heading and the git tag
+- **npm README** — the publish workflow regenerates the package README from the tag changelog before staging, so the registry page announces the current release
+- **Packaging** — the published file list names the eight vendored libraries explicitly, so a local `npm pack` matches the 66-file, 1.69 MB CI tarball
 
-Earlier: v1.9 added Voice Biometric, v1.8 added Iris Biometric i18n and quality gates, v1.7.1 hardened Face Biometric (WebAuthn PRF vault, liveness, ArcFace ONNX). See [[Changelog]] for the complete release history.
+Earlier: v2.1.0 added the browser extension and off-store distribution, the Tauri desktop work and npm OIDC trusted publishing; v1.9 added Voice Biometric, v1.8 added Iris Biometric i18n and quality gates, v1.7.1 hardened Face Biometric (WebAuthn PRF vault, liveness, ArcFace ONNX). See [[Changelog]] for the complete release history.
 
 ---
 

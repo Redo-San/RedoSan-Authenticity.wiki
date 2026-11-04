@@ -10,17 +10,27 @@ RedoSan Authenticity is an all-in-one authenticity verification suite designed f
 
 The project evolved from a Python proof-of-concept into a production-grade JavaScript application with a dual-interface design: a **Simplified Mode** (10-step wizard) for one-click pipeline execution and a **Professional Mode** with per-algorithm control. The browser uses an **MPA (Multi-Page Application)** architecture where each tool has its own standalone page at `Style/pages/{name}/index.html`, allowing direct linking and deep navigation while the AJAX router keeps audio playback and sidebar state intact.
 
-The suite includes **20+ tools**, **6,200+ passing tests** across **108 unit test files + 59 E2E suites**, **83 CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
+The suite includes **20+ tools**, **6,200+ passing tests** across **110 unit test files + 59 E2E suites**, **83 CI/CD workflows**, and support for **8 languages**. The repository maintains zero open alerts across CodeQL, Dependabot, and Secret Scanning.
 
 ---
 
-## What's New in v2.1.0
+## What's New in v2.1.1
+
+- **CLI version** — `redosan --version` now reads `package.json` at runtime instead of printing a hardcoded `1.0.0`, with a regression test that fails when the two drift
+- **Release guards** — `npm run check` and `prepack` verify `package-lock.json`, `Cargo.toml`, `Cargo.lock`, `tauri.conf.json`, the CLI output, the README heading and the git tag
+- **npm README** — the publish workflow regenerates the package README from the tag changelog before staging, so the registry page always announces the current release
+- **Packaging** — the published file list names the eight vendored libraries explicitly, so a local `npm pack` produces the same 66-file, 1.69 MB tarball as CI instead of 42 MB
+
+<details>
+<summary><b>v2.1.0</b> — Browser Extension, Off-store Distribution, Desktop</summary>
 
 - **Browser extension** — Manifest V3 inspector for Chrome/Edge and Firefox built on the shared fingerprint code: right-click an image for SHA-2/SHA-3/BLAKE hashes, perceptual hashes and a C2PA presence check, with no network call; context-menu panel, popup and options page included ([[Browser Extension]])
 - **Off-store distribution** — release packaging for the extension (`ext-v*` assets: Chrome zip, Firefox ZIP/XPI, sources zip) plus an unsigned Windows installer that installs both builds and opens the browser extension pages; no store submission
 - **Desktop (Tauri)** — offline vendored runtime assets, CSP fixes for blob workers and inline handlers, an in-app download manager with opener link handling, and a `tauri-release.yml` pipeline for `desktop-v*` tags
 - **Security and fixes** — patched `glob`, `qs`, `hono`, `markdown-it`, `toml` and `ip-address` advisories; corrected Keccak padding/round constants; C2PA PNG manifests now use the `caBX` chunk
 - **Release automation** — npm trusted publishing through OIDC, GHCR site/CLI images with deployment records, draft-publish hardening, and the 2.1.0 version alignment across manifests
+
+</details>
 
 <details>
 <summary><b>v2.0.0</b> — npm-ready CLI, Security Hardening, Contribution Readiness</summary>
@@ -120,7 +130,7 @@ The simplified mode provides a guided **10-step wizard** that automates the enti
 - **Domain origin self-check**: Every browser JS file wraps its code in an IIFE that verifies `window.location` matches `redo-san.github.io`, `localhost`, or `127.0.0.1`. On untrusted domains, the code silently refuses to execute.
 - **Service Worker as security layer**: The SW blocks 61 dangerous extensions, enforces JS/CSS/HTML/YML/JSON/CDN whitelists, detects embedded URLs at 3 encoding levels, and protects logo files from hotlinking. See [[Security]].
 - **8-language internationalization**: Full UI translation in Arabic, German, English, Spanish, French, Japanese, Korean, and Chinese, with RTL support.
-- **Staged npm publishing**: The CLI package (`redosan-authenticity-cli@2.1.0`) is live on npm after clearing a staged-publish workflow (OIDC staging + human 2FA approval) — dual-use policy compliance requires staging, not direct publish.
+- **Staged npm publishing**: The CLI package (`redosan-authenticity-cli@2.1.1`) is live on npm after clearing a staged-publish workflow (OIDC staging + human 2FA approval) — dual-use policy compliance requires staging, not direct publish.
 
 ---
 
@@ -137,7 +147,7 @@ RedoSan-Authenticity/
 │   ├── utils.js                  # Polyfills, file I/O, text extraction, PDF/DOCX helpers
 │   ├── commands/                 # CLI command handlers (12 modules)
 │   ├── lib/id_forge.js           # ID generation (uuidv4/v7, ulid, nanoid, swhid)
-│   └── tests/                    # 108 unit test files + 59 E2E suites (6,200+ tests)
+│   └── tests/                    # 110 unit test files + 59 E2E suites (6,200+ tests)
 ├── Watermark/                    # 9 image watermark algorithms + perceptual detection
 ├── Audio_Watermark/              # 8 audio watermark algorithms (WAV)
 ├── Pixel_Injection/              # 23 pixel algorithms (4 categories)

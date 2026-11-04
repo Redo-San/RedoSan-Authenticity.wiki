@@ -2,7 +2,7 @@
 
 This guide covers setting up RedoSan Authenticity for CLI usage, browser development, and GitHub Pages deployment.
 
-> **npm status (v2.1.0)**: `redosan-authenticity-cli@2.1.0` is published on npm and carries the `latest` tag. It was staged through OIDC trusted publishing, then approved by the maintainer with 2FA, so `npm install -g redosan-authenticity-cli` installs 2.1.0.
+> **npm status (v2.1.1)**: `redosan-authenticity-cli@2.1.1` is published on npm and carries the `latest` tag. It was staged through OIDC trusted publishing, then approved by the maintainer with 2FA, so `npm install -g redosan-authenticity-cli` installs 2.1.1.
 
 ---
 
@@ -146,7 +146,7 @@ on first run; verify the hash before choosing **Run anyway**.
 
 ## Running Tests
 
-The project uses Node.js built-in `node:test` (zero external test dependencies) plus Playwright for E2E. The full suite includes **108 unit test files + 59 E2E suites** with **6,200+ tests**:
+The project uses Node.js built-in `node:test` (zero external test dependencies) plus Playwright for E2E. The full suite includes **110 unit test files + 59 E2E suites** with **6,200+ tests**:
 
 ```bash
 # Run all tests (sequential, 2-minute timeout per test suite)

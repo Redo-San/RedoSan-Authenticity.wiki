@@ -351,7 +351,7 @@ Face, voice, and iris biometrics process everything in the browser:
 
 | Metric | Status |
 |--------|--------|
-| **Unit tests** | 108 test files, 6,200+ assertions passing (Node 22 + 24 matrix) |
+| **Unit tests** | 110 test files, 6,200+ assertions passing (Node 22 + 24 matrix) |
 | **E2E tests** | 59 Playwright suites |
 | **CI/CD workflows** | 83 workflows in `.github/workflows/` |
 | **Security scanning** | CodeQL, Gitleaks/secret scanning, Semgrep, Trufflehog, Scorecards, zizmor run as dedicated workflows; 30+ historical CodeQL alerts resolved |

@@ -4,6 +4,17 @@ Release history of RedoSan Authenticity. Full release notes and assets are publi
 
 ---
 
+## v2.1.1 — 2026-11-04
+
+The release-tooling correctness release.
+
+- **CLI version** — `redosan --version` reads `package.json` at runtime instead of printing a hardcoded `1.0.0`; a regression test fails when the two drift
+- **Release guards** — `npm run check` and `prepack` verify `package-lock.json`, `Cargo.toml`, `Cargo.lock`, `tauri.conf.json`, the CLI output, the README heading and the git tag
+- **npm README** — the publish workflow regenerates the package README from the tag changelog before staging, so the registry page announces the current release
+- **Packaging** — the published file list names the eight vendored libraries explicitly; a local `npm pack` now produces the same 66-file, 1.69 MB tarball as CI instead of 42 MB
+
+---
+
 ## v2.1.0 — 2026-11-03
 
 The browser-extension and desktop-distribution release.
