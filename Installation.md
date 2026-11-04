@@ -124,9 +124,10 @@ Then open `http://localhost:8080` in your browser. The Service Worker will regis
 The **RedoSan Authenticity Inspector** (v0.1.0) is an optional companion extension
 distributed off-store as GitHub Release assets on the
 [`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0),
-and mirrored byte for byte in the
-[`v2.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.0)
-so the main release also carries the full extension set:
+and mirrored byte for byte onto every main release from
+[`v2.1.0`](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.0) onward,
+so the latest [`v2.1.1`](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.1)
+also carries the full extension set alongside the desktop installers:
 
 | Asset | Use |
 | --- | --- |
@@ -134,7 +135,7 @@ so the main release also carries the full extension set:
 | `redosan-authenticity-inspector-0.1.0-chrome.zip` | Unzip, then **Load unpacked** in Chrome or Edge |
 | `redosan-authenticity-inspector-0.1.0-firefox.zip` | Firefox build; rename to `.xpi` for AMO unlisted signing |
 | `redosan-authenticity-inspector-0.1.0-sources.zip` | Source archive for AMO review or a reproducible rebuild |
-| `SHA256SUMS.txt` | Checksums; verify with `sha256sum -c SHA256SUMS.txt` |
+| `SHA256SUMS.txt` | Checksums for every binary asset in the release; verify with `sha256sum -c SHA256SUMS.txt` |
 
 Chrome and Edge load the unpacked build directly. Release Firefox refuses
 permanently installed unsigned add-ons, so either use **Load Temporary Add-on**

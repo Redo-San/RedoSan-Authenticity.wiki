@@ -90,7 +90,7 @@ fixed add-on ID, `inspector@redo-san.github.io`, which that route requires).
 
 ## Release assets
 
-All five files below are attached to the [`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0) and mirrored, byte for byte, on [`v2.1.0`](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.0).
+All five files below are attached to the [`ext-v0.1.0` release](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/ext-v0.1.0) and mirrored, byte for byte, onto every main release from [`v2.1.0`](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.0) onward; the latest [`v2.1.1`](https://github.com/Redo-San/RedoSan-Authenticity/releases/tag/v2.1.1) carries the complete set.
 
 | Asset                                              | Contents                                                |
 | -------------------------------------------------- | ------------------------------------------------------- |
@@ -98,7 +98,7 @@ All five files below are attached to the [`ext-v0.1.0` release](https://github.c
 | `redosan-authenticity-inspector-0.1.0-firefox.zip` | MV2 build for Firefox (rename to `.xpi` for AMO)        |
 | `redosan-authenticity-inspector-0.1.0-sources.zip` | Source archive for AMO review or a reproducible rebuild |
 | `RedoSan-Inspector-Setup-0.1.0.exe`                | Per-user Windows installer for both builds              |
-| `SHA256SUMS.txt`                                   | Checksums; verify with `sha256sum -c SHA256SUMS.txt`    |
+| `SHA256SUMS.txt`                                   | Checksums for every binary asset; verify with `sha256sum -c SHA256SUMS.txt`    |
 
 ---
 
